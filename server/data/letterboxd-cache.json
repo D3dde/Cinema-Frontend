@@ -26,6 +26,15 @@
       "matchedYear": 2019,
       "fetchedAt": "2026-10-17T13:41:12.462Z"
     },
+    "buddy": {
+      "url": "https://letterboxd.com/film/buddy/",
+      "slug": "buddy",
+      "rating": 2.53,
+      "reviewCount": 257,
+      "matchedTitle": "Buddy",
+      "matchedYear": 1997,
+      "fetchedAt": "2026-11-28T17:34:38.203Z"
+    },
     "clayface": {
       "url": "https://letterboxd.com/film/clayface/",
       "slug": "clayface",
@@ -251,6 +260,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-11-04T17:16:45.037Z"
     },
+    "lucio": {
+      "url": "https://letterboxd.com/film/lucio/",
+      "slug": "lucio",
+      "rating": 3.57,
+      "reviewCount": 42,
+      "matchedTitle": "Lucio",
+      "matchedYear": 2007,
+      "fetchedAt": "2026-11-28T17:34:40.065Z"
+    },
     "mammina": {
       "url": "https://letterboxd.com/film/other-mommy/",
       "slug": "other-mommy",
@@ -323,6 +341,15 @@
       "matchedTitle": "Se domani non torno",
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:45.824Z"
+    },
+    "shrek 25 anniversario": {
+      "url": "https://letterboxd.com/film/shrek/",
+      "slug": "shrek",
+      "rating": 4.12,
+      "reviewCount": 303571,
+      "matchedTitle": "Shrek",
+      "matchedYear": 2001,
+      "fetchedAt": "2026-11-28T17:34:38.668Z"
     },
     "spider man brand": {
       "url": "https://letterboxd.com/film/spider-man-brand-new-day/",
