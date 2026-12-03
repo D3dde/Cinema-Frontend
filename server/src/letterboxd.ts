@@ -83,6 +83,8 @@ export interface FilmQuery {
   filmKey: string;
   title: string;
   originalTitle?: string;
+  /** Release year when the cinema provides it, used to disambiguate remakes. */
+  year?: number;
 }
 
 interface SearchHit {
@@ -179,8 +181,8 @@ function parseSearchResults(html: string): SearchHit[] {
   return hits;
 }
 
-/** Accept a hit only when it clearly refers to the queried film. */
-function pickConfidentHit(hits: SearchHit[], queries: string[]): SearchHit | null {
+/** Accept a hit only when it clearly refers to the queried film and year. */
+function pickConfidentHit(hits: SearchHit[], queries: string[], year?: number): SearchHit | null {
   if (hits.length === 0) return null;
 
   const wanted = queries.map((query) => ({
@@ -188,22 +190,37 @@ function pickConfidentHit(hits: SearchHit[], queries: string[]): SearchHit | nul
     name: normalizeTitle(query),
   }));
 
+  let matched: SearchHit[] = [];
   for (const query of wanted) {
-    const hit = hits.find((h) => h.slug === query.slug);
-    if (hit) return hit;
+    matched = hits.filter((h) => h.slug === query.slug);
+    if (matched.length > 0) break;
   }
-  for (const query of wanted) {
-    const hit = hits.find(
-      (h) =>
-        normalizeTitle(h.name) === query.name ||
-        h.alternatives.some((alt) => normalizeTitle(alt) === query.name),
-    );
-    if (hit) return hit;
+  if (matched.length === 0) {
+    for (const query of wanted) {
+      matched = hits.filter(
+        (h) =>
+          normalizeTitle(h.name) === query.name ||
+          h.alternatives.some((alt) => normalizeTitle(alt) === query.name),
+      );
+      if (matched.length > 0) break;
+    }
   }
-  return null;
+  if (matched.length === 0) return null;
+
+  if (year !== undefined) {
+    const exact = matched.find((h) => h.year === year);
+    if (exact) return exact;
+    const close = matched.find((h) => h.year !== undefined && Math.abs(h.year - year) <= 1);
+    if (close) return close;
+    // Every candidate is a different film (e.g. "The Odyssey" 1997 vs 2026):
+    // better no rating than a confidently wrong one.
+    if (matched.every((h) => h.year !== undefined)) return null;
+  }
+
+  return matched[0];
 }
 
-async function searchFilm(queries: string[]): Promise<SearchHit | null> {
+async function searchFilm(queries: string[], year?: number): Promise<SearchHit | null> {
   for (const query of queries) {
     if (!query || query.trim().length < 2) continue;
     const url = `https://letterboxd.com/s/search/films/${encodeURIComponent(query)}/`;
@@ -212,7 +229,7 @@ async function searchFilm(queries: string[]): Promise<SearchHit | null> {
         "X-Requested-With": "XMLHttpRequest",
         Referer: letterboxdSearchUrl(query),
       });
-      const hit = pickConfidentHit(parseSearchResults(html), queries);
+      const hit = pickConfidentHit(parseSearchResults(html), queries, year);
       if (hit) return hit;
     } catch {
       /* try the next query */
@@ -237,7 +254,7 @@ async function resolveFilm(film: FilmQuery): Promise<LetterboxdInfo | null> {
     .filter((q, i, arr) => q.length >= 2 && arr.indexOf(q) === i);
   if (queries.length === 0) return null;
 
-  const hit = await searchFilm(queries);
+  const hit = await searchFilm(queries, film.year);
   if (!hit) return null;
 
   let rating: number | undefined;
@@ -275,7 +292,13 @@ export async function enrichFilms(
 
   for (const film of films) {
     const cached = c.entries[film.filmKey];
-    if (cached && Date.now() - Date.parse(cached.fetchedAt ?? "") < ttlMs) {
+    const fresh = cached && Date.now() - Date.parse(cached.fetchedAt ?? "") < ttlMs;
+    // A cached match for a different release year is useless (remakes and
+    // same-titled films): drop it and try to resolve the right film instead.
+    const yearOk =
+      !cached?.matchedYear || film.year === undefined || Math.abs(cached.matchedYear - film.year) <= 1;
+    if (cached && !yearOk) delete c.entries[film.filmKey];
+    if (cached && fresh && yearOk) {
       out[film.filmKey] = cached;
     } else {
       pending.push(film);

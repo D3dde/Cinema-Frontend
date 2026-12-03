@@ -1,5 +1,5 @@
 {
-  description = "Cinema Bergamo — programmazione unificata di UCI Orio, Arcadia Stezzano e Notorious Curno";
+  description = "Cinema Bergamo e Melzo — programmazione unificata di UCI Orio, Arcadia Stezzano, Arcadia Melzo e Notorious Curno";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -24,7 +24,7 @@
             pkgs.nodejs_24
           ];
           shellHook = ''
-            echo "🎬  Cinema Bergamo — dev shell"
+            echo "🎬  Cinema Bergamo e Melzo — dev shell"
             echo "    node $(node --version) · npm $(npm --version)"
             echo "    npm install && npm run dev   # server :8787 + web :5173"
           '';
@@ -77,7 +77,7 @@
           '';
 
           meta = {
-            description = "Frontend/aggregatore della programmazione dei cinema di Bergamo";
+            description = "Frontend/aggregatore della programmazione dei cinema di Bergamo e Melzo";
             mainProgram = "cinema-bergamo";
           };
         };

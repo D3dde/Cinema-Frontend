@@ -1,7 +1,7 @@
 import { CINEMAS } from "./cinemas.js";
 import { fetchUciProgramming } from "./sources/uci.js";
 import { fetchWebticProgramming } from "./sources/webtic.js";
-import { TitleClusterer, cleanTitle } from "./normalize.js";
+import { TitleClusterer, cleanTitle, normalizeTitle } from "./normalize.js";
 import type {
   Cinema,
   CinemaFailure,
@@ -50,14 +50,27 @@ export async function aggregate(
 
   // Cluster normalized internal keys into canonical film keys.
   // Process in sorted order so the mapping is deterministic for a given set.
+  // Webtic also supplies an original title: treating it as a variant of the
+  // same film fixes truncated titles and joins Italian/English labels.
+  const variantsByKey = new Map<string, Set<string>>();
+  for (const st of showtimes) {
+    if (!st.filmKey) continue;
+    let variants = variantsByKey.get(st.filmKey);
+    if (!variants) {
+      variants = new Set([st.filmKey]);
+      variantsByKey.set(st.filmKey, variants);
+    }
+    const original = normalizeTitle(st.originalTitle);
+    if (original) variants.add(original);
+  }
+
   const clusterer = new TitleClusterer();
-  const remap = new Map<string, string>();
-  const uniqueKeys = [...new Set(showtimes.map((s) => s.filmKey))].sort();
-  for (const key of uniqueKeys) {
-    remap.set(key, clusterer.add(key));
+  for (const key of [...variantsByKey.keys()].sort()) {
+    const variants = variantsByKey.get(key)!;
+    clusterer.addGroup([key, ...[...variants].filter((v) => v !== key).sort()]);
   }
   for (const st of showtimes) {
-    st.filmKey = remap.get(st.filmKey) ?? st.filmKey;
+    st.filmKey = clusterer.keyFor(st.filmKey) ?? st.filmKey;
   }
 
   showtimes.sort((a, b) =>
@@ -99,6 +112,7 @@ export function summarizeFilms(
       filmKey,
       title: cleanTitle(pickMostCommon(list.map((s) => s.title)) ?? filmKey),
       originalTitle: cleanTitle(pickMostCommon(list.map((s) => s.originalTitle ?? "")) ?? ""),
+      year: list.find((s) => s.year)?.year,
       duration: list.find((s) => s.duration)?.duration,
       poster: pickMostCommon(list.map((s) => s.poster ?? "")),
       cinemas: [...new Set(list.map((s) => s.cinemaId))],

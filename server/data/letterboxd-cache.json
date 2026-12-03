@@ -15,7 +15,7 @@
       "slug": "avengers-doomsday",
       "matchedTitle": "Avengers: Doomsday",
       "matchedYear": 2026,
-      "fetchedAt": "2026-10-17T13:41:50.156Z"
+      "fetchedAt": "2026-12-03T22:08:40.028Z"
     },
     "avengers endgame extra": {
       "url": "https://letterboxd.com/film/avengers-endgame/",
@@ -26,14 +26,21 @@
       "matchedYear": 2019,
       "fetchedAt": "2026-10-17T13:41:12.462Z"
     },
-    "buddy": {
-      "url": "https://letterboxd.com/film/buddy/",
-      "slug": "buddy",
-      "rating": 2.53,
-      "reviewCount": 257,
-      "matchedTitle": "Buddy",
-      "matchedYear": 1997,
-      "fetchedAt": "2026-11-28T17:34:38.203Z"
+    "behemoth una vita da ricomporre": {
+      "url": "https://letterboxd.com/film/behemoth-2026/",
+      "slug": "behemoth-2026",
+      "rating": 3.51,
+      "reviewCount": 5908,
+      "matchedTitle": "Behemoth!",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:34.840Z"
+    },
+    "bentornati al sud": {
+      "url": "https://letterboxd.com/film/bentornati-al-sud/",
+      "slug": "bentornati-al-sud",
+      "matchedTitle": "Bentornati al Sud",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:41.274Z"
     },
     "clayface": {
       "url": "https://letterboxd.com/film/clayface/",
@@ -45,11 +52,11 @@
     "club kid": {
       "url": "https://letterboxd.com/film/club-kid/",
       "slug": "club-kid",
-      "rating": 4.44,
-      "reviewCount": 85133,
+      "rating": 4.43,
+      "reviewCount": 134029,
       "matchedTitle": "Club Kid",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-25T19:18:53.262Z"
+      "fetchedAt": "2026-12-03T22:08:31.359Z"
     },
     "coyote vs acme": {
       "url": "https://letterboxd.com/film/coyote-vs-acme/",
@@ -59,6 +66,15 @@
       "matchedTitle": "Coyote vs. Acme",
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:07.049Z"
+    },
+    "detective conan langelo ribelle della": {
+      "url": "https://letterboxd.com/film/detective-conan-fallen-angel-of-the-highway-2026/",
+      "slug": "detective-conan-fallen-angel-of-the-highway-2026",
+      "rating": 3.06,
+      "reviewCount": 2149,
+      "matchedTitle": "Detective Conan: Fallen Angel of the Highway",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:37.271Z"
     },
     "digger": {
       "url": "https://letterboxd.com/film/digger/",
@@ -74,12 +90,37 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:51.067Z"
     },
+    "dune part three": {
+      "url": "https://letterboxd.com/film/dune-part-three/",
+      "slug": "dune-part-three",
+      "matchedTitle": "Dune: Part Three",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:40.493Z"
+    },
+    "dune part two": {
+      "url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "rating": 4.38,
+      "reviewCount": 1023458,
+      "matchedTitle": "Dune: Part Two",
+      "matchedYear": 2024,
+      "fetchedAt": "2026-12-03T22:21:00.896Z"
+    },
+    "dune part two re rele": {
+      "url": "https://letterboxd.com/film/dune-part-two/",
+      "slug": "dune-part-two",
+      "rating": 4.38,
+      "reviewCount": 1023435,
+      "matchedTitle": "Dune: Part Two",
+      "matchedYear": 2024,
+      "fetchedAt": "2026-12-03T22:08:39.175Z"
+    },
     "dune parte tre": {
       "url": "https://letterboxd.com/film/dune-part-three/",
       "slug": "dune-part-three",
       "matchedTitle": "Dune: Part Three",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-17T16:02:44.509Z"
+      "fetchedAt": "2026-10-17T13:41:50.374Z"
     },
     "fast furious": {
       "url": "https://letterboxd.com/film/the-fast-and-the-furious/",
@@ -99,15 +140,6 @@
       "matchedYear": 1994,
       "fetchedAt": "2026-10-17T13:41:10.616Z"
     },
-    "ferine": {
-      "url": "https://letterboxd.com/film/ferine-2025/",
-      "slug": "ferine-2025",
-      "rating": 3.1,
-      "reviewCount": 174,
-      "matchedTitle": "Ferine",
-      "matchedYear": 2025,
-      "fetchedAt": "2026-11-11T17:10:11.009Z"
-    },
     "frankie e le creature dimenticate": {
       "url": "https://letterboxd.com/film/stitch-head/",
       "slug": "stitch-head",
@@ -123,15 +155,6 @@
       "matchedTitle": "George Michael: The Faith Tour",
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:46.387Z"
-    },
-    "george michael the faith tour": {
-      "url": "https://letterboxd.com/film/george-michael-the-faith-tour/",
-      "slug": "george-michael-the-faith-tour",
-      "rating": 4.15,
-      "reviewCount": 1168,
-      "matchedTitle": "George Michael: The Faith Tour",
-      "matchedYear": 2026,
-      "fetchedAt": "2026-11-09T19:51:13.744Z"
     },
     "godzilla minus zero": {
       "url": "https://letterboxd.com/film/godzilla-minus-zero/",
@@ -149,32 +172,50 @@
       "matchedYear": 2017,
       "fetchedAt": "2026-10-17T13:41:05.165Z"
     },
-    "hope": {
-      "url": "https://letterboxd.com/film/hope/",
-      "slug": "hope",
-      "rating": 3.9,
-      "reviewCount": 473,
-      "matchedTitle": "Hope",
-      "matchedYear": 1970,
-      "fetchedAt": "2026-11-04T17:16:42.275Z"
+    "hexe il regno delle streghe": {
+      "url": "https://letterboxd.com/film/hexed-2026/",
+      "slug": "hexed-2026",
+      "rating": 3.04,
+      "reviewCount": 19858,
+      "matchedTitle": "Hexed",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:30.553Z"
+    },
+    "hunger games lalba sulla miet": {
+      "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "rating": 3.93,
+      "reviewCount": 900078,
+      "matchedTitle": "The Hunger Games: Sunrise on the Reaping",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:33.114Z"
+    },
+    "i swear": {
+      "url": "https://letterboxd.com/film/i-swear/",
+      "slug": "i-swear",
+      "rating": 4.26,
+      "reviewCount": 118287,
+      "matchedTitle": "I Swear",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-03T22:08:38.190Z"
     },
     "ice cream man": {
       "url": "https://letterboxd.com/film/ice-cream-man/",
       "slug": "ice-cream-man",
       "rating": 2.44,
-      "reviewCount": 7685,
+      "reviewCount": 8192,
       "matchedTitle": "Ice Cream Man",
       "matchedYear": 1995,
-      "fetchedAt": "2026-10-17T13:41:44.910Z"
+      "fetchedAt": "2026-12-03T22:08:30.500Z"
     },
     "il gatto col cappello": {
       "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
       "slug": "the-cat-in-the-hat-2026",
-      "rating": 3.12,
-      "reviewCount": 5290,
+      "rating": 3.05,
+      "reviewCount": 13283,
       "matchedTitle": "The Cat in the Hat",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-10T03:35:43.838Z"
+      "fetchedAt": "2026-12-03T22:08:36.925Z"
     },
     "insidious fuori dallaltrove": {
       "url": "https://letterboxd.com/film/insidious-out-of-the-further/",
@@ -201,6 +242,13 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:06.149Z"
     },
+    "jumanji open world": {
+      "url": "https://letterboxd.com/film/jumanji-open-world/",
+      "slug": "jumanji-open-world",
+      "matchedTitle": "Jumanji: Open World",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:41.004Z"
+    },
     "jumbo la voce di don": {
       "url": "https://letterboxd.com/film/jumbo-2025/",
       "slug": "jumbo-2025",
@@ -214,17 +262,17 @@
       "url": "https://letterboxd.com/film/kikis-delivery-service/",
       "slug": "kikis-delivery-service",
       "rating": 4.15,
-      "reviewCount": 234012,
+      "reviewCount": 236603,
       "matchedTitle": "Kiki's Delivery Service",
       "matchedYear": 1989,
-      "fetchedAt": "2026-11-14T10:29:37.286Z"
+      "fetchedAt": "2026-12-03T22:20:03.524Z"
     },
     "la notte delle fragole": {
       "url": "https://letterboxd.com/film/la-notte-delle-fragole/",
       "slug": "la-notte-delle-fragole",
       "matchedTitle": "La notte delle fragole",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-20T02:20:49.717Z"
+      "fetchedAt": "2026-12-03T22:08:31.735Z"
     },
     "lalbero di molto lontano": {
       "url": "https://letterboxd.com/film/the-magic-faraway-tree/",
@@ -234,6 +282,15 @@
       "matchedTitle": "The Magic Faraway Tree",
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:08.975Z"
+    },
+    "le nuove disavventure di cliff booth": {
+      "url": "https://letterboxd.com/film/the-further-mis-adventures-of-cliff-booth/",
+      "slug": "the-further-mis-adventures-of-cliff-booth",
+      "rating": 3.65,
+      "reviewCount": 29325,
+      "matchedTitle": "The Further Mis-Adventures of Cliff Booth",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:35.863Z"
     },
     "lestranea": {
       "url": "https://letterboxd.com/film/the-holy-boy/",
@@ -253,22 +310,6 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:05.152Z"
     },
-    "lorenzo lincredibile avventura": {
-      "url": "https://letterboxd.com/film/lorenzo-lincredibile-avventura-di-jovanotti/",
-      "slug": "lorenzo-lincredibile-avventura-di-jovanotti",
-      "matchedTitle": "Lorenzo - L’incredibile avventura di Jovanotti",
-      "matchedYear": 2026,
-      "fetchedAt": "2026-11-04T17:16:45.037Z"
-    },
-    "lucio": {
-      "url": "https://letterboxd.com/film/lucio/",
-      "slug": "lucio",
-      "rating": 3.57,
-      "reviewCount": 42,
-      "matchedTitle": "Lucio",
-      "matchedYear": 2007,
-      "fetchedAt": "2026-11-28T17:34:40.065Z"
-    },
     "mammina": {
       "url": "https://letterboxd.com/film/other-mommy/",
       "slug": "other-mommy",
@@ -287,14 +328,21 @@
       "matchedYear": 1999,
       "fetchedAt": "2026-10-17T13:41:42.373Z"
     },
+    "novembre 1963 lassasinio di j f kennedy": {
+      "url": "https://letterboxd.com/film/november-1963/",
+      "slug": "november-1963",
+      "matchedTitle": "November 1963",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:20:02.578Z"
+    },
     "odissea": {
-      "url": "https://letterboxd.com/film/the-odyssey/",
-      "slug": "the-odyssey",
-      "rating": 3.19,
-      "reviewCount": 3984,
+      "url": "https://letterboxd.com/film/the-odyssey-2026/",
+      "slug": "the-odyssey-2026",
+      "rating": 4.33,
+      "reviewCount": 2139365,
       "matchedTitle": "The Odyssey",
-      "matchedYear": 1997,
-      "fetchedAt": "2026-10-17T13:41:08.079Z"
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:19:51.207Z"
     },
     "primetime": {
       "url": "https://letterboxd.com/film/primetime/",
@@ -302,6 +350,15 @@
       "matchedTitle": "Primetime",
       "matchedYear": 2021,
       "fetchedAt": "2026-10-17T13:41:07.129Z"
+    },
+    "puella magi madoka magica il risv": {
+      "url": "https://letterboxd.com/film/puella-magi-madoka-magica-the-movie-walpurgisnacht/",
+      "slug": "puella-magi-madoka-magica-the-movie-walpurgisnacht",
+      "rating": 3.83,
+      "reviewCount": 3411,
+      "matchedTitle": "Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:38.598Z"
     },
     "ragione e sentimento": {
       "url": "https://letterboxd.com/film/sense-and-sensibility/",
@@ -316,10 +373,10 @@
       "url": "https://letterboxd.com/film/ramayana-rise-of-a-legend/",
       "slug": "ramayana-rise-of-a-legend",
       "rating": 3.54,
-      "reviewCount": 35282,
+      "reviewCount": 35486,
       "matchedTitle": "Ramayana: Rise of a Legend",
       "matchedYear": 2026,
-      "fetchedAt": "2026-12-03T02:22:36.808Z"
+      "fetchedAt": "2026-12-03T22:08:36.869Z"
     },
     "resident evil": {
       "url": "https://letterboxd.com/film/resident-evil-2026/",
@@ -330,12 +387,23 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:11.375Z"
     },
-    "rider": {
-      "url": "https://letterboxd.com/film/rider/",
-      "slug": "rider",
-      "matchedTitle": "Rider",
-      "matchedYear": 2021,
-      "fetchedAt": "2026-11-04T17:16:43.707Z"
+    "rocky": {
+      "url": "https://letterboxd.com/film/rocky/",
+      "slug": "rocky",
+      "rating": 4.12,
+      "reviewCount": 158801,
+      "matchedTitle": "Rocky",
+      "matchedYear": 1976,
+      "fetchedAt": "2026-12-03T22:08:37.754Z"
+    },
+    "scrooge e gli spiriti del natale": {
+      "url": "https://letterboxd.com/film/ebenezer-2026/",
+      "slug": "ebenezer-2026",
+      "rating": 3.2,
+      "reviewCount": 52928,
+      "matchedTitle": "Ebenezer",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:20:03.773Z"
     },
     "se ami qualcuno dillo": {
       "url": "https://letterboxd.com/film/se-ami-qualcuno-dillo/",
@@ -347,27 +415,29 @@
     "se domani non torno": {
       "url": "https://letterboxd.com/film/se-domani-non-torno/",
       "slug": "se-domani-non-torno",
+      "rating": 3.52,
+      "reviewCount": 2094,
       "matchedTitle": "Se domani non torno",
       "matchedYear": 2026,
-      "fetchedAt": "2026-10-17T13:41:45.824Z"
+      "fetchedAt": "2026-12-03T22:08:33.790Z"
     },
-    "shrek 25 anniversario": {
+    "shrek": {
       "url": "https://letterboxd.com/film/shrek/",
       "slug": "shrek",
       "rating": 4.12,
-      "reviewCount": 303571,
+      "reviewCount": 304964,
       "matchedTitle": "Shrek",
       "matchedYear": 2001,
-      "fetchedAt": "2026-11-28T17:34:38.668Z"
+      "fetchedAt": "2026-12-03T22:08:29.762Z"
     },
-    "spider man brand": {
+    "spider man": {
       "url": "https://letterboxd.com/film/spider-man-brand-new-day/",
       "slug": "spider-man-brand-new-day",
       "rating": 4.02,
-      "reviewCount": 2071430,
+      "reviewCount": 2087952,
       "matchedTitle": "Spider-Man: Brand New Day",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-28T07:52:26.854Z"
+      "fetchedAt": "2026-12-03T22:08:35.031Z"
     },
     "street fighter": {
       "url": "https://letterboxd.com/film/street-fighter/",
@@ -403,6 +473,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:10.455Z"
     },
+    "ti presento i fotter": {
+      "url": "https://letterboxd.com/film/focker-in-law/",
+      "slug": "focker-in-law",
+      "rating": 3.05,
+      "reviewCount": 53077,
+      "matchedTitle": "Focker In-Law",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:29.662Z"
+    },
     "trainspotting 30 anniversario": {
       "url": "https://letterboxd.com/film/trainspotting/",
       "slug": "trainspotting",
@@ -419,12 +498,12 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:42.948Z"
     },
-    "un weekend artificiale": {
-      "url": "https://letterboxd.com/film/un-weekend-artificiale/",
-      "slug": "un-weekend-artificiale",
-      "matchedTitle": "Un weekend artificiale",
+    "unaltra notte violenta e silenziosa": {
+      "url": "https://letterboxd.com/film/violent-night-2/",
+      "slug": "violent-night-2",
+      "matchedTitle": "Violent Night 2",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-19T02:35:32.307Z"
+      "fetchedAt": "2026-12-03T22:08:34.623Z"
     },
     "verity": {
       "url": "https://letterboxd.com/film/verity/",
@@ -432,6 +511,13 @@
       "matchedTitle": "Verity",
       "matchedYear": 2020,
       "fetchedAt": "2026-10-17T13:41:39.198Z"
+    },
+    "werwulf": {
+      "url": "https://letterboxd.com/film/werwulf/",
+      "slug": "werwulf",
+      "matchedTitle": "Werwulf",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:41.892Z"
     },
     "whalefall": {
       "url": "https://letterboxd.com/film/whalefall/",
@@ -454,20 +540,27 @@
     "wildwood i segreti del bosco proibito": {
       "url": "https://letterboxd.com/film/wildwood-2026/",
       "slug": "wildwood-2026",
-      "rating": 4.37,
-      "reviewCount": 333461,
+      "rating": 4.23,
+      "reviewCount": 1096,
       "matchedTitle": "Wildwood",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-23T01:45:39.905Z"
+      "fetchedAt": "2026-10-17T13:41:20.244Z"
+    },
+    "you can see everything": {
+      "url": "https://letterboxd.com/film/you-can-see-everything/",
+      "slug": "you-can-see-everything",
+      "rating": 4.62,
+      "reviewCount": 681563,
+      "matchedTitle": "You Can See Everything",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-03T22:08:39.453Z"
     },
     "zustissia": {
       "url": "https://letterboxd.com/film/zustissia/",
       "slug": "zustissia",
-      "rating": 3.55,
-      "reviewCount": 87,
       "matchedTitle": "Zustìssia",
       "matchedYear": 2026,
-      "fetchedAt": "2026-11-20T02:20:49.164Z"
+      "fetchedAt": "2026-10-17T13:41:13.453Z"
     }
   }
 }

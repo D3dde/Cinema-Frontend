@@ -13,6 +13,7 @@ const base = import.meta.env.BASE_URL;
 export const CINEMA_LOGOS: Record<string, Logo> = {
   "uci-orio": { src: `${base}brands/uci.png` },
   "arcadia-stezzano": { src: `${base}brands/arcadia.png` },
+  "arcadia-melzo": { src: `${base}brands/arcadia.png` },
   "notorious-curno": { src: `${base}brands/notorious.png`, mask: true, aspect: 600 / 311 },
 };
 

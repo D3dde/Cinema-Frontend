@@ -1,7 +1,7 @@
 /**
  * Title normalization + cross-chain film matching.
  *
- * The three cinemas label the same film differently ("DUNE PARTE TRE |
+ * The cinemas label the same film differently ("DUNE PARTE TRE |
  * ANTEPRIMA IMAX" vs "Dune: Parte Tre"), so we normalize and then cluster
  * titles by similarity to produce one canonical film key.
  */
@@ -18,6 +18,9 @@ const NOISE_PHRASES = [
   /\banteprima\b/g,
   /\banteprime\b/g,
   /\briedizione\b/g,
+  /\bre-?\s?release\b/g,
+  // "25° Anniversario", "25th Anniversary": re-releases of the same film
+  /\b\d+\s*(?:°|º|o|th|st|nd|rd)?\s*anniversar(?:io|y)\b/g,
   /\brassegna\b/g,
   /\bevento speciale\b/g,
   /\bcinemamma\b/g,
@@ -46,6 +49,14 @@ const FORMAT_WORDS = new Set([
   "3d",
   "hfr",
 ]);
+
+/**
+ * Words that identify a projection format or premium hall in a raw title.
+ * Shared by `detectHalls` and `cleanTitle` so "70mm Energia - Dune" is both
+ * tagged as a 70 mm screening and displayed as just "Dune".
+ */
+const FORMAT_TOKEN =
+  "(?:70\\s?mm|35\\s?mm|4k|hfr|imax|isense|screenx|xl|luxe|energia|infinity\\s+vision|dolby(?:\\s+atmos)?|atmos)";
 
 /** Manual overrides for stubborn titles. Key = normalized variant, value = canonical key. */
 const ALIASES: Record<string, string> = {
@@ -130,9 +141,72 @@ function subsetScore(a: Set<string>, b: Set<string>): number {
   return big.size - small.size <= 4 ? 1 : 0;
 }
 
+/**
+ * Sequel/edition numbers ("2", "Part Two", "Parte Tre", "II", …) must match.
+ * Without this guard "Dune - Parte Due" and "Dune - Parte Tre" are similar
+ * enough to be merged into one film.
+ */
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1,
+  first: 1,
+  prima: 1,
+  primo: 1,
+  two: 2,
+  second: 2,
+  seconda: 2,
+  secondo: 2,
+  due: 2,
+  three: 3,
+  third: 3,
+  terza: 3,
+  terzo: 3,
+  tre: 3,
+  four: 4,
+  fourth: 4,
+  quarta: 4,
+  quattro: 4,
+  five: 5,
+  fifth: 5,
+  quinta: 5,
+  cinque: 5,
+  six: 6,
+  sei: 6,
+  seven: 7,
+  sette: 7,
+  eight: 8,
+  otto: 8,
+  nine: 9,
+  nove: 9,
+  ten: 10,
+  dieci: 10,
+  ii: 2,
+  iii: 3,
+  iv: 4,
+  vi: 6,
+  vii: 7,
+  viii: 8,
+  ix: 9,
+};
+
+function titleNumbers(title: string): Set<number> {
+  const out = new Set<number>();
+  for (const token of title.split(/\s+/)) {
+    if (/^\d+$/.test(token)) out.add(parseInt(token, 10));
+    else if (NUMBER_WORDS[token] !== undefined) out.add(NUMBER_WORDS[token]);
+  }
+  return out;
+}
+
+function sameNumbers(a: Set<number>, b: Set<number>): boolean {
+  if (a.size !== b.size) return false;
+  for (const n of a) if (!b.has(n)) return false;
+  return true;
+}
+
 export function similarity(a: string, b: string): number {
   if (!a || !b) return 0;
   if (a === b) return 1;
+  if (!sameNumbers(titleNumbers(a), titleNumbers(b))) return 0;
   const ta = new Set(a.split(" "));
   const tb = new Set(b.split(" "));
   return Math.max(dice(bigrams(a), bigrams(b)), jaccard(ta, tb), subsetScore(ta, tb));
@@ -142,36 +216,71 @@ export function similarity(a: string, b: string): number {
  * Cluster normalized titles into canonical film keys.
  * Deterministic and order-independent for a given input set.
  */
+interface Cluster {
+  key: string;
+  members: Set<string>;
+}
+
 export class TitleClusterer {
-  private clusters: { key: string; members: Set<string> }[] = [];
+  private clusters: Cluster[] = [];
 
   add(normalized: string): string {
-    if (!normalized) return "";
-    const override = canonicalOverride(normalized);
+    return this.addGroup([normalized]);
+  }
+
+  /**
+   * Add variants that are known to be the same film (e.g. the Italian title and
+   * the original title supplied by Webtic). Matching any variant pulls all of
+   * them into the same cluster, so truncated or translated labels still merge.
+   */
+  addGroup(variants: string[]): string {
+    const unique = [...new Set(variants.filter(Boolean))];
+    if (unique.length === 0) return "";
+
+    const override = unique.map((v) => canonicalOverride(v)).find(Boolean);
     if (override) {
-      this.ensure(override).members.add(normalized);
+      const cluster = this.ensure(override);
+      for (const v of unique) cluster.members.add(v);
       return override;
     }
 
-    let best: { cluster: { key: string; members: Set<string> }; score: number } | null = null;
+    const matches: { cluster: Cluster; score: number }[] = [];
     for (const cluster of this.clusters) {
       let score = 0;
       for (const member of cluster.members) {
-        const s = similarity(normalized, member);
-        if (s > score) score = s;
+        for (const variant of unique) {
+          const s = similarity(variant, member);
+          if (s > score) score = s;
+        }
       }
-      if (!best || score > best.score) best = { cluster, score };
+      if (score >= 0.78) matches.push({ cluster, score });
     }
 
-    if (best && best.score >= 0.78) {
-      best.cluster.members.add(normalized);
-      return best.cluster.key;
+    if (matches.length > 0) {
+      matches.sort((a, b) => b.score - a.score || a.cluster.key.localeCompare(b.cluster.key));
+      const target = matches[0].cluster;
+      for (const v of unique) target.members.add(v);
+      // A title and its original title may each match a different cluster:
+      // merge those clusters so the film is not duplicated.
+      for (const { cluster } of matches.slice(1)) {
+        if (cluster === target) continue;
+        for (const member of cluster.members) target.members.add(member);
+        this.clusters = this.clusters.filter((c) => c !== cluster);
+      }
+      return target.key;
     }
-    this.ensure(normalized).members.add(normalized);
-    return normalized;
+
+    const cluster = this.ensure(unique[0]);
+    for (const v of unique) cluster.members.add(v);
+    return cluster.key;
   }
 
-  private ensure(key: string) {
+  /** Canonical key currently containing `variant` (after any cluster merges). */
+  keyFor(variant: string): string | undefined {
+    return this.clusters.find((c) => c.members.has(variant))?.key;
+  }
+
+  private ensure(key: string): Cluster {
     let c = this.clusters.find((x) => x.key === key);
     if (!c) {
       c = { key, members: new Set() };
@@ -184,6 +293,8 @@ export class TitleClusterer {
 /* ------------------------------ hall tags ------------------------------ */
 
 const PREMIUM_HALLS = [
+  "70MM",
+  "35MM",
   "IMAX",
   "ISENSE",
   "SCREENX",
@@ -196,7 +307,12 @@ const PREMIUM_HALLS = [
 ];
 
 export function detectHalls(...texts: (string | undefined)[]): string[] {
-  const joined = texts.filter(Boolean).join(" ").toUpperCase();
+  const joined = texts
+    .filter(Boolean)
+    .join(" ")
+    .toUpperCase()
+    // accept "70 MM" / "70mm" alike
+    .replace(/(\d{2})\s*MM\b/g, "$1MM");
   const found = new Set<string>();
   for (const hall of PREMIUM_HALLS) {
     if (joined.includes(hall)) found.add(hall);
@@ -209,12 +325,41 @@ export function toMinutes(hhmm: string): number {
   return (h || 0) * 60 + (m || 0);
 }
 
-/** Human-facing cleanup of a raw title (strips O.V. / hall / C.A. decorations). */
+const LEADING_MARKER =
+  /^\s*\((?:o\.?\s?v\.?|lingua originale|v\.?\s?m\.?\s*\d+|\d+\+|ita|eng|en|fra|fr|ger|de|spa|es|esp|por|pt|rus|ru|jpn|ja|jp|ara|ar|ca)\)\s*/i;
+
+/**
+ * Human-facing cleanup of a raw title (strips O.V. / hall / C.A. decorations).
+ * Handles the Webtic habit of prefixing titles with the format and hall, e.g.
+ * "(O.V.) 70mm Energia - Dune: Part Three" → "Dune: Part Three".
+ */
 export function cleanTitle(raw: string): string {
-  return raw
-    .replace(/^\s*\((?:o\.?v\.?|lingua originale)[^)]*\)\s*/i, "")
-    .replace(/^\s*(?:energia|imax|isense|xl|screenx|luxe)\s*[-–]\s+/i, "")
+  let s = raw.replace(/\u00a0/g, " ").trim();
+
+  // leading language / age markers such as (O.V.), (Lingua Originale), (JP)
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(LEADING_MARKER, "");
+  } while (s !== prev);
+
+  s = s.replace(/^\s*cinemamma\s*[-–—:|]\s*/i, "");
+
+  // leading / trailing format and hall decorations, possibly combined
+  do {
+    prev = s;
+    const leading = s.replace(new RegExp(`^\\s*${FORMAT_TOKEN}\\s*(?:[-–—:|]\\s*)?`, "i"), "");
+    if (leading !== s && leading.trim().length >= 2) s = leading;
+    const trailing = s.replace(new RegExp(`\\s*(?:[-–—:|]\\s*)?${FORMAT_TOKEN}\\s*$`, "i"), "");
+    if (trailing !== s && trailing.trim().length >= 2) s = trailing;
+  } while (s !== prev);
+
+  // Webtic truncates some titles mid-way: drop an unclosed trailing bracket.
+  s = s.replace(/\s*\([^)]*$/, "");
+
+  return s
     .replace(/\s*\bC\.?\s*A\.?\s*$/i, "")
+    .replace(/[\s\-–—:|,]+$/, "")
     .replace(/\s{2,}/g, " ")
     .trim();
 }

@@ -50,6 +50,11 @@ function durationToMinutes(d?: string): number | undefined {
   return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : undefined;
 }
 
+function parseYear(y?: string): number | undefined {
+  const n = parseInt(y ?? "", 10);
+  return Number.isFinite(n) && n >= 1888 ? n : undefined;
+}
+
 function displayTitle(title: string): string {
   return cleanTitle(title) || title;
 }
@@ -75,7 +80,7 @@ function slugify(s: string): string {
  */
 function bookingUrl(cinema: Cinema, event: WebticEvent, perfId: number, title: string): string {
   const local = cinema.sourceId;
-  if (cinema.id === "arcadia-stezzano") {
+  if (cinema.id.startsWith("arcadia-")) {
     const slug = slugify(title) || "film";
     return `https://www.arcadiacinema.com/acquista/${slug}/${local}/${event.EventId}/${perfId}/`;
   }
@@ -109,6 +114,7 @@ export async function fetchWebticProgramming(
     const originalTitle = event.OriginalTitle?.trim() || undefined;
     const poster = posterUrl(event.Picture);
     const duration = durationToMinutes(event.Duration);
+    const year = parseYear(event.Year);
     const props = event.Properties ?? [];
     const propsText = props.join(" ");
     // Default to Italian when the schedule does not tag a language.
@@ -134,6 +140,7 @@ export async function fetchWebticProgramming(
           filmKey: normalizeTitle(title),
           title,
           originalTitle,
+          year,
           duration,
           poster,
           date,

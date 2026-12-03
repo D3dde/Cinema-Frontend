@@ -21,6 +21,7 @@ export interface Showtime {
   filmKey: string;
   title: string;
   originalTitle?: string;
+  year?: number;
   duration?: number;
   poster?: string;
   date: string;
@@ -48,6 +49,7 @@ export interface FilmSummary {
   filmKey: string;
   title: string;
   originalTitle?: string;
+  year?: number;
   duration?: number;
   poster?: string;
   cinemas: string[];

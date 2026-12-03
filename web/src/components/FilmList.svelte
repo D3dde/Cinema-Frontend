@@ -6,7 +6,10 @@
   import HallBadge from "./HallBadge.svelte";
   import CinemaLogo from "./CinemaLogo.svelte";
   import LetterboxdLogo from "./LetterboxdLogo.svelte";
+  import Badge from "./ui/Badge.svelte";
+  import Button from "./ui/Button.svelte";
   import Skeleton from "./ui/Skeleton.svelte";
+  import { RotateCcw } from "@lucide/svelte";
 
   interface Props {
     films: FilmSummary[];
@@ -21,6 +24,13 @@
     return film.cinemas
       .map((id) => app.cinemas.find((c) => c.id === id))
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  }
+
+  const MAX_HALLS = 3;
+
+  function resetFilters() {
+    app.resetFilters();
+    app.search = "";
   }
 </script>
 
@@ -37,18 +47,23 @@
     {/each}
   </div>
 {:else if films.length === 0}
-  <div class="p-6 text-center text-sm text-black/50 dark:text-white/50">
-    Nessun film trovato.
+  <div class="flex flex-col items-center gap-3 p-6 text-center">
+    <p class="text-sm text-black/50 dark:text-white/50">Nessun film trovato.</p>
+    <Button variant="secondary" size="sm" onclick={resetFilters}>
+      <RotateCcw size={14} />
+      Azzera filtri
+    </Button>
   </div>
 {:else}
   <div class="space-y-1.5 p-1.5">
     {#each films as film (film.filmKey)}
-      <div class="group relative">
+      <div class="group relative min-w-0">
         <button
           type="button"
           onclick={() => onselect(film.filmKey)}
+          aria-current={film.filmKey === selectedKey ? "true" : undefined}
           class={cn(
-            "flex w-full cursor-pointer gap-3 rounded-xl border p-2 pr-16 text-left transition-colors",
+            "flex w-full min-w-0 cursor-pointer gap-3 overflow-hidden rounded-xl border p-2 pr-16 text-left transition-colors",
             film.filmKey === selectedKey
               ? "border-black/25 bg-black/[0.05] dark:border-white/25 dark:bg-white/10"
               : "border-transparent hover:bg-black/[0.04] dark:hover:bg-white/[0.06]",
@@ -68,18 +83,31 @@
             {/if}
             <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
               {#each cinemaDots(film) as c (c.id)}
-                <CinemaLogo cinemaId={c.id} height={13} />
+                <span class="inline-flex items-center gap-1" title={c.name}>
+                  <CinemaLogo cinemaId={c.id} height={13} />
+                  {#if c.id.startsWith("arcadia-")}
+                    <span class="text-[10px] text-black/45 dark:text-white/45">{c.shortName}</span>
+                  {/if}
+                </span>
               {/each}
               {#if film.duration}
                 <span class="text-[11px] text-black/45 dark:text-white/45">
                   {formatDuration(film.duration)}
                 </span>
               {/if}
+              {#if film.year}
+                <span class="text-[11px] text-black/45 dark:text-white/45">{film.year}</span>
+              {/if}
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-1">
-              {#each film.halls.slice(0, 3) as hall (hall)}
+              {#each film.halls.slice(0, MAX_HALLS) as hall (hall)}
                 <HallBadge {hall} />
               {/each}
+              {#if film.halls.length > MAX_HALLS}
+                <Badge class="bg-black/5 text-black/50 ring-black/10 dark:bg-white/10 dark:text-white/50 dark:ring-white/15">
+                  +{film.halls.length - MAX_HALLS}
+                </Badge>
+              {/if}
               <span class="ml-auto text-[11px] text-black/40 dark:text-white/40"
                 >{film.showtimeCount} orari</span
               >

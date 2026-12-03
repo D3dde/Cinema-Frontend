@@ -1,20 +1,24 @@
-# Cinema Bergamo
+# Cinema Bergamo e Melzo
 
-Unified showtimes for the cinemas of Bergamo in a single interface:
-**UCI Cinemas Orio**, **Arcadia Stezzano** and **Notorious Curno**.
+Unified showtimes for the cinemas of Bergamo (and the historic Arcadia in
+Melzo) in a single interface: **UCI Cinemas Orio**, **Arcadia Stezzano**,
+**Arcadia Melzo** and **Notorious Curno**.
 
 Live: https://d3dde.github.io/Cinema-Frontend/
 
 ## Features
 
-- All programming from the three cinemas in one chronological list.
+- All programming from the four cinemas in one chronological list.
 - Automatic grouping of the same film across chains (titles are normalized and
-  clustered, e.g. `DUNE PARTE TRE | ANTEPRIMA IMAX` → `Duna: Parte Tre`).
-- Filters by period, cinema, premium halls (IMAX, ISENSE, XL, ENERGIA, …),
-  format (2D/3D), original language, subtitled and time.
+  clustered, e.g. `DUNE PARTE TRE | ANTEPRIMA IMAX` → `Dune - Parte Tre`).
+- **70 mm detection**: screenings projected on 70 mm film at Arcadia Melzo are
+  tagged with a dedicated badge, in the film list and in each showtime, and can
+  be isolated with the “70 mm” filter. 35 mm screenings are tagged too.
+- Filters by period, cinema, premium halls and film formats (IMAX, ISENSE, XL,
+  ENERGIA, 70 mm, …), 2D/3D, original language, subtitled and time.
 - Direct booking links for each individual showtime.
 - `.ics` export of the selected film.
-- Light/dark theme, Italian UI.
+- Light/dark theme, Italian UI, responsive master-detail layout on mobile.
 
 ## Layout
 
@@ -36,8 +40,10 @@ HTTP transport for a CORS proxy (`web/src/lib/engine/`).
 
 - **UCI Orio** — Cloud Run API (`myuci---uci-backend-production-*.a.run.app`).
   It supports CORS, so it is requested directly, with a proxy fallback.
-- **Arcadia Stezzano** / **Notorious Curno** — Webtic (`secure.webtic.it`).
-  No CORS headers, so they always go through the proxy.
+- **Arcadia Stezzano**, **Arcadia Melzo** and **Notorious Curno** — Webtic
+  (`secure.webtic.it`). No CORS headers, so they always go through the proxy.
+  Melzo's Webtic `localid` is `5085`; its schedule exposes the `70MM` property
+  (and the `ENERGIA` hall) for film-format screenings.
 
 ## Development
 

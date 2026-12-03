@@ -118,6 +118,27 @@ const LIVE_TIMEOUT_MS = 15_000;
 /** How long before a failed live refresh is retried on the next query. */
 const LIVE_RETRY_MS = 60_000;
 
+/**
+ * A live refresh can succeed for some cinemas and fail for others (proxy
+ * hiccups, upstream downtime). Keep the snapshot's showtimes for the failed
+ * ones instead of dropping those cinemas from the UI until the next refresh.
+ */
+function mergeWithSnapshot(live: Aggregated, snapshot: Aggregated | null): Aggregated {
+  if (!snapshot || live.failures.length === 0) return live;
+  const failed = new Set(live.failures.map((f) => f.cinemaId));
+  const fallback = snapshot.showtimes.filter((s) => failed.has(s.cinemaId));
+  if (fallback.length === 0) return live;
+
+  const covered = new Set(fallback.map((s) => s.cinemaId));
+  const showtimes = [...live.showtimes, ...fallback].sort((a, b) =>
+    a.startsAt < b.startsAt ? -1 : a.startsAt > b.startsAt ? 1 : a.cinemaId.localeCompare(b.cinemaId),
+  );
+  return {
+    showtimes,
+    failures: live.failures.filter((f) => !covered.has(f.cinemaId)),
+  };
+}
+
 interface CacheEntry {
   /** Fast, locally-bundled data; resolved as soon as `snapshot.json` is parsed. */
   snapshot: Promise<Aggregated | null>;
@@ -146,13 +167,13 @@ function refreshLive(
   installProxyTransport();
   entry.lastAttempt = Date.now();
   const promise = withTimeout(aggregate(from, to, cinemaIds), LIVE_TIMEOUT_MS)
-    .then((live) => {
+    .then(async (live) => {
       // `aggregate` records per-cinema failures instead of throwing, so an
       // all-failed result means "no live data": keep serving the snapshot.
       if (live.showtimes.length === 0 && live.failures.length > 0) return null;
-      entry.live = live;
+      entry.live = mergeWithSnapshot(live, await entry.snapshot);
       notifyEngineUpdate();
-      return live;
+      return entry.live;
     })
     .catch(() => null)
     .finally(() => {

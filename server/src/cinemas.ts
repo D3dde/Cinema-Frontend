@@ -15,7 +15,7 @@ export const CINEMAS: Cinema[] = [
   {
     id: "arcadia-stezzano",
     name: "Arcadia Cinema Stezzano",
-    shortName: "Arcadia",
+    shortName: "Stezzano",
     chain: "webtic",
     city: "Stezzano",
     address: "C.C. Le Due Torri, Via Guzzanica 62/64, 24040 Stezzano (BG)",
@@ -23,9 +23,20 @@ export const CINEMAS: Cinema[] = [
     color: "#0f766e",
   },
   {
+    id: "arcadia-melzo",
+    name: "Arcadia Cinema Melzo",
+    shortName: "Melzo",
+    chain: "webtic",
+    city: "Melzo (MI)",
+    address: "Via Martiri della Libertà 5, 20066 Melzo (MI)",
+    sourceId: "5085",
+    color: "#7c3aed",
+    screens: ["ENERGIA", "ARIA", "FUOCO", "TERRA", "ACQUA"],
+  },
+  {
     id: "notorious-curno",
     name: "Notorious Cinemas Curno",
-    shortName: "Notorious",
+    shortName: "Curno",
     chain: "webtic",
     city: "Curno",
     address: "Via Lega Lombarda 39, 24035 Curno (BG)",
@@ -37,6 +48,7 @@ export const CINEMAS: Cinema[] = [
 export const BOOKING_PAGES: Record<string, string> = {
   "uci-orio": "https://www.ucicinemas.it/cinema/uci-cinemas-orio-bergamo/",
   "arcadia-stezzano": "https://www.arcadiacinema.com/stezzano/",
+  "arcadia-melzo": "https://www.arcadiacinema.com/melzo/",
   "notorious-curno": "https://www.notoriouscinemas.it/curno/",
 };
 

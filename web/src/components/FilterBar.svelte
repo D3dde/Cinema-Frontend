@@ -9,12 +9,13 @@
   import CinemaLogo from "./CinemaLogo.svelte";
   import HallLogo from "./HallLogo.svelte";
   import { HALL_LOGOS } from "$lib/brands";
-  import { ChevronDown, RotateCcw, SlidersHorizontal, Star } from "@lucide/svelte";
+  import { hallStyle, filmFormatNote } from "$lib/utils";
+  import { ChevronDown, Film, RotateCcw, SlidersHorizontal, Star } from "@lucide/svelte";
 
   /** Filters start collapsed on mobile and are always expanded on desktop. */
   let open = $state(false);
 
-  const HALLS = ["IMAX", "ENERGIA", "ISENSE", "XL", "SCREENX", "LUXE"];
+  const HALLS = ["70MM", "35MM", "IMAX", "INFINITY VISION", "ENERGIA", "ISENSE", "XL", "SCREENX", "LUXE"];
 
   /** Upper horizon for the "Tutto" preset: covers every published presale. */
   const ALL_DAYS = 180;
@@ -30,8 +31,8 @@
     }
     if (kind === "week") return { from: today, to: addDaysISO(today, 6) };
     if (kind === "all") return { from: today, to: addDaysISO(today, ALL_DAYS) };
-    const d = new Date(today + "T12:00:00");
-    const untilFri = (5 - d.getDay() + 7) % 7;
+    const d = new Date(today + "T12:00:00Z");
+    const untilFri = (5 - d.getUTCDay() + 7) % 7;
     const fri = addDaysISO(today, untilFri);
     return { from: fri, to: addDaysISO(fri, 2) };
   }
@@ -45,6 +46,11 @@
   function isRange(kind: RangeKind): boolean {
     const { from, to } = rangeFor(kind);
     return app.filters.from === from && app.filters.to === to;
+  }
+
+  function resetAll() {
+    app.resetFilters();
+    app.search = "";
   }
 
   const quickBtn =
@@ -100,7 +106,7 @@
         aria-label="Data fine"
       />
     </div>
-    <Button variant="ghost" size="sm" class="ml-auto" onclick={() => app.resetFilters()}>
+    <Button variant="ghost" size="sm" class="ml-auto" onclick={resetAll}>
       <RotateCcw size={14} />
       Reset
     </Button>
@@ -117,19 +123,23 @@
           type="button"
           title={cinema.name}
           aria-label={cinema.name}
+          aria-pressed={app.isCinemaActive(cinema.id)}
           onclick={() => app.toggleCinema(cinema.id)}
           class={cn(
-            "flex h-9 cursor-pointer items-center gap-2 rounded-l-lg border px-2.5 transition-colors",
+            "flex h-9 cursor-pointer items-center gap-1.5 rounded-l-lg border px-2.5 transition-colors",
             app.isCinemaActive(cinema.id)
               ? "border-black/25 bg-black/[0.05] text-current dark:border-white/25 dark:bg-white/10"
               : "border-black/10 opacity-50 dark:border-white/10",
           )}
         >
           <CinemaLogo cinemaId={cinema.id} height={18} />
+          <span class="text-xs font-medium">{cinema.shortName}</span>
         </button>
         <button
           type="button"
-          title="Preferito"
+          title={app.isFavorite(cinema.id) ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+          aria-label={app.isFavorite(cinema.id) ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+          aria-pressed={app.isFavorite(cinema.id)}
           onclick={() => app.toggleFavorite(cinema.id)}
           class={cn(
             "flex h-9 cursor-pointer items-center rounded-r-lg border border-l-0 px-2 transition-colors",
@@ -152,57 +162,78 @@
   </div>
 
   <!-- Row 3: halls + version -->
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-    <span class="text-xs font-semibold uppercase tracking-wide text-black/40 dark:text-white/40"
-      >Sale speciali</span
-    >
-    <ToggleGroup.Root
-      type="multiple"
-      value={app.filters.halls}
-      onValueChange={(v) => (app.filters.halls = v)}
-      class="flex flex-wrap gap-1"
-    >
-      {#each HALLS as hall (hall)}
-        <ToggleGroup.Item
-          value={hall}
-          title={hall === "ENERGIA" ? "Energia" : hall}
-          aria-label={hall === "ENERGIA" ? "Energia" : hall}
-          class={cn(
-            "flex cursor-pointer items-center rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold uppercase text-black/70 transition-colors dark:border-white/10 dark:text-white/70",
-            toggleOn,
-          )}
-        >
-          {#if HALL_LOGOS[hall]}
-            <HallLogo {hall} label={hall === "ENERGIA" ? "Energia" : hall} height={hall === "IMAX" ? 12 : 15} />
-          {:else}
-            {hall}
-          {/if}
-        </ToggleGroup.Item>
-      {/each}
-    </ToggleGroup.Root>
+  <div class="space-y-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="w-full text-xs font-semibold uppercase tracking-wide text-black/40 sm:w-auto dark:text-white/40"
+        >Sale e formati</span
+      >
+      <ToggleGroup.Root
+        type="multiple"
+        value={app.filters.halls}
+        onValueChange={(v) => (app.filters.halls = v)}
+        class="flex flex-wrap gap-1"
+      >
+        {#each HALLS as hall (hall)}
+          {@const style = hallStyle(hall)}
+          <ToggleGroup.Item
+            value={hall}
+            title={hall === "70MM" || hall === "35MM" ? filmFormatNote(hall) : style.label}
+            aria-label={style.label}
+            class={cn(
+              "flex cursor-pointer items-center rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold uppercase text-black/70 transition-colors dark:border-white/10 dark:text-white/70",
+              (hall === "70MM" || hall === "35MM") &&
+                "data-[state=on]:border-amber-500/50 data-[state=on]:bg-amber-500/15 data-[state=on]:text-amber-800 dark:data-[state=on]:text-amber-200",
+              hall !== "70MM" && hall !== "35MM" && toggleOn,
+            )}
+          >
+            {#if HALL_LOGOS[hall]}
+              <HallLogo {hall} label={style.label} height={hall === "IMAX" ? 12 : 15} />
+            {:else}
+              {style.label}
+            {/if}
+          </ToggleGroup.Item>
+        {/each}
+      </ToggleGroup.Root>
+    </div>
 
-    <span class="ml-1 text-xs font-semibold uppercase tracking-wide text-black/40 dark:text-white/40"
-      >Formato</span
-    >
-    <ToggleGroup.Root
-      type="single"
-      value={app.filters.version || "all"}
-      onValueChange={(v) => (app.filters.version = v === "all" || !v ? "" : v)}
-      class="flex gap-1"
-    >
-      {#each ["all", "2D", "3D"] as v (v)}
-        <ToggleGroup.Item
-          value={v}
-          class={cn(
-            "cursor-pointer rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold uppercase text-black/70 transition-colors dark:border-white/10 dark:text-white/70",
-            toggleOn,
-          )}
-        >
-          {v === "all" ? "Tutti" : v}
-        </ToggleGroup.Item>
-      {/each}
-    </ToggleGroup.Root>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="w-full text-xs font-semibold uppercase tracking-wide text-black/40 sm:w-auto dark:text-white/40"
+        >Formato</span
+      >
+      <ToggleGroup.Root
+        type="single"
+        value={app.filters.version || "all"}
+        onValueChange={(v) => (app.filters.version = v === "all" || !v ? "" : v)}
+        class="flex gap-1"
+      >
+        {#each ["all", "2D", "3D"] as v (v)}
+          <ToggleGroup.Item
+            value={v}
+            class={cn(
+              "cursor-pointer rounded-md border border-black/10 px-2 py-1 text-[11px] font-semibold uppercase text-black/70 transition-colors dark:border-white/10 dark:text-white/70",
+              toggleOn,
+            )}
+          >
+            {v === "all" ? "Tutti" : v}
+          </ToggleGroup.Item>
+        {/each}
+      </ToggleGroup.Root>
+    </div>
   </div>
+
+  {#if app.filters.halls.includes("70MM") || app.filters.halls.includes("35MM")}
+    <p class="flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-300">
+      <Film size={13} class="mt-0.5 shrink-0" aria-hidden="true" />
+      <span>
+        {#if app.filters.halls.includes("70MM")}
+          Il 70 mm è una proiezione su pellicola large format. A Melzo gli spettacoli si tengono
+          nella Sala Energia PLF, con schermo da 30 metri.
+        {:else}
+          Il 35 mm è una proiezione su pellicola.
+        {/if}
+      </span>
+    </p>
+  {/if}
 
   <!-- Row 4: switches -->
   <div class="flex flex-wrap items-center gap-x-5 gap-y-2">

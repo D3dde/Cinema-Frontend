@@ -1,22 +1,44 @@
 import type { Showtime } from "./types";
 
+const ROME = "Europe/Rome";
+
+/** Calendar date in Rome, independent of the visitor's timezone. */
 export function todayISO(): string {
-  return new Date().toLocaleDateString("en-CA");
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: ROME,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 }
 
 export function addDaysISO(iso: string, days: number): string {
-  const d = new Date(iso + "T12:00:00");
-  d.setDate(d.getDate() + days);
-  return d.toLocaleDateString("en-CA");
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
 function atNoon(iso: string): Date {
-  return new Date(iso + "T12:00:00");
+  return new Date(iso + "T12:00:00Z");
 }
 
-const LONG = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" });
-const SHORT = new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "2-digit", month: "2-digit" });
-const DATE_ONLY = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long" });
+const LONG = new Intl.DateTimeFormat("it-IT", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+const SHORT = new Intl.DateTimeFormat("it-IT", {
+  weekday: "short",
+  day: "2-digit",
+  month: "2-digit",
+  timeZone: "UTC",
+});
+const DATE_ONLY = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
 
 export function formatDayLong(iso: string): string {
   return LONG.format(atNoon(iso));
@@ -34,7 +56,7 @@ export function dayLabel(iso: string): string {
   const today = todayISO();
   if (iso === today) return "Oggi";
   if (iso === addDaysISO(today, 1)) return "Domani";
-  const w = atNoon(iso).getDay();
+  const w = atNoon(iso).getUTCDay();
   const names = ["Domenica", "Lunedi", "Martedi", "Mercoledi", "Giovedi", "Venerdi", "Sabato"];
   return names[w];
 }
@@ -73,8 +95,14 @@ export function languageLabel(lang?: string): string {
 }
 
 export function nowMinutes(): number {
-  const d = new Date();
-  return d.getHours() * 60 + d.getMinutes();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: ROME,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+  const [h, m] = parts.split(":").map((n) => parseInt(n, 10));
+  return h * 60 + m;
 }
 
 export function isPast(st: Showtime): boolean {

@@ -2,7 +2,7 @@
   "name": "cinema-bergamo",
   "version": "1.0.0",
   "private": true,
-  "description": "Programmazione unificata dei cinema di Bergamo (UCI Orio, Arcadia Stezzano, Notorious Curno)",
+  "description": "Programmazione unificata dei cinema di Bergamo e Melzo (UCI Orio, Arcadia Stezzano, Arcadia Melzo, Notorious Curno)",
   "type": "module",
   "workspaces": [
     "server",

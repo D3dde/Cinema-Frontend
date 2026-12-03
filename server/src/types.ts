@@ -22,13 +22,14 @@ export interface Showtime {
   filmKey: string;
   title: string;
   originalTitle?: string;
+  year?: number;
   duration?: number;
   poster?: string;
   date: string;
   time: string;
   startsAt: string;
   room?: string;
-  /** special-format / premium-hall tags: IMAX, ENERGIA, ISENSE, XL, 3D ... */
+  /** special-format / premium-hall tags: IMAX, ENERGIA, ISENSE, XL, 70MM, 35MM ... */
   halls: string[];
   /** 2D / 3D */
   version?: string;
@@ -57,6 +58,7 @@ export interface FilmSummary {
   filmKey: string;
   title: string;
   originalTitle?: string;
+  year?: number;
   duration?: number;
   poster?: string;
   cinemas: string[];

@@ -25,12 +25,18 @@ const { showtimes, failures } = await aggregate(from, to);
 
 const uniqueFilms = new Map();
 for (const st of showtimes) {
-  if (!uniqueFilms.has(st.filmKey)) {
+  const existing = uniqueFilms.get(st.filmKey);
+  if (!existing) {
     uniqueFilms.set(st.filmKey, {
       filmKey: st.filmKey,
       title: st.title,
       originalTitle: st.originalTitle,
+      year: st.year,
     });
+  } else {
+    // The same film can appear first in a source that omits the year.
+    if (!existing.year && st.year) existing.year = st.year;
+    if (!existing.originalTitle && st.originalTitle) existing.originalTitle = st.originalTitle;
   }
 }
 

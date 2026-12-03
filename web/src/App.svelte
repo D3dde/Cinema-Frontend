@@ -7,6 +7,7 @@
   import FilterBar from "./components/FilterBar.svelte";
   import FilmList from "./components/FilmList.svelte";
   import ShowtimeList from "./components/ShowtimeList.svelte";
+  import HallBadge from "./components/HallBadge.svelte";
   import LetterboxdLogo from "./components/LetterboxdLogo.svelte";
   import Input from "./components/ui/Input.svelte";
   import Button from "./components/ui/Button.svelte";
@@ -180,6 +181,15 @@
   }
 
   const totalShowtimes = $derived(app.films.reduce((n, f) => n + f.showtimeCount, 0));
+
+  /** Cinemas showing the selected film on 70 mm film, if any. */
+  const seventyMmCinemas = $derived(
+    [
+      ...new Set(
+        app.showtimes.filter((s) => s.halls.includes("70MM")).map((s) => s.cinemaShort),
+      ),
+    ],
+  );
 </script>
 
 <header
@@ -193,10 +203,10 @@
     </div>
     <div class="min-w-0">
       <h1 class="truncate text-sm font-bold leading-tight sm:text-base">
-        Cinema Bergamo · Programmazione unificata
+        Cinema Bergamo e Melzo · Programmazione unificata
       </h1>
       <p class="truncate text-[11px] text-black/50 dark:text-white/50">
-        UCI Orio · Arcadia Stezzano · Notorious Curno
+        UCI Orio · Arcadia Stezzano · Arcadia Melzo · Notorious Curno
       </p>
     </div>
     <a
@@ -227,7 +237,7 @@
 <main class="mx-auto grid max-w-7xl gap-4 p-3 sm:p-4 lg:grid-cols-[360px_minmax(0,1fr)]">
   <aside
     class={cn(
-      "min-h-0 flex-col gap-2 lg:sticky lg:top-[76px] lg:h-[calc(100vh-92px)]",
+      "min-h-0 min-w-0 flex-col gap-2 lg:sticky lg:top-[76px] lg:h-[calc(100vh-92px)]",
       showDetail ? "hidden lg:flex" : "flex",
     )}
   >
@@ -247,7 +257,7 @@
       />
     </div>
     <div
-      class="min-h-[240px] flex-1 overflow-auto rounded-xl border border-black/10 bg-white lg:min-h-0 dark:border-white/10 dark:bg-white/[0.03]"
+      class="min-h-[240px] min-w-0 flex-1 overflow-auto rounded-xl border border-black/10 bg-white lg:min-h-0 dark:border-white/10 dark:bg-white/[0.03]"
     >
       <FilmList
         films={app.films}
@@ -313,12 +323,20 @@
             <span class="rounded-md bg-black/5 px-2 py-0.5 dark:bg-white/10"
               >{app.selectedFilm.cinemas.length} cinema</span
             >
+            {#if app.selectedFilm.year}
+              <span class="rounded-md bg-black/5 px-2 py-0.5 tabular-nums dark:bg-white/10"
+                >{app.selectedFilm.year}</span
+              >
+            {/if}
             {#if app.selectedFilm.duration}
               <span class="rounded-md bg-black/5 px-2 py-0.5 dark:bg-white/10"
                 >{Math.floor(app.selectedFilm.duration / 60)}h
                 {app.selectedFilm.duration % 60}m</span
               >
             {/if}
+            {#each app.selectedFilm.halls as hall (hall)}
+              <HallBadge {hall} />
+            {/each}
             <a
               href={app.selectedFilm.letterboxd?.url ?? letterboxdSearchUrl(app.selectedFilm.title)}
               target="_blank"
@@ -336,11 +354,34 @@
             </a>
           </div>
         </div>
-        <Button variant="secondary" size="sm" onclick={exportIcs} disabled={app.showtimes.length === 0}>
+        <Button
+          variant="secondary"
+          size="sm"
+          class="w-full sm:ml-auto sm:w-auto"
+          onclick={exportIcs}
+          disabled={app.showtimes.length === 0}
+        >
           <Download size={14} />
           Esporta .ics
         </Button>
       </div>
+
+      {#if seventyMmCinemas.length}
+        <div
+          class="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
+        >
+          <Film size={15} class="mt-0.5 shrink-0" />
+          <p>
+            <strong class="font-semibold">Disponibile in 70 mm</strong>
+            {#if seventyMmCinemas.length === 1}
+              a {seventyMmCinemas[0]}
+            {:else}
+              a {seventyMmCinemas.join(" e ")}
+            {/if}
+            — proiezione su pellicola large format.
+          </p>
+        </div>
+      {/if}
 
       {#if app.loadingShowtimes}
         <div class="flex items-center gap-2 py-8 text-sm text-black/50 dark:text-white/50">
@@ -358,7 +399,7 @@
       >
         <Film size={32} class="text-black/30 dark:text-white/30" />
         <p class="text-sm text-black/60 dark:text-white/60">
-          Seleziona un film per vedere tutti gli spettacoli nei tre cinema.
+          Seleziona un film per vedere tutti gli spettacoli nei cinema.
         </p>
       </div>
     {/if}
