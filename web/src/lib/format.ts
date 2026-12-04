@@ -61,6 +61,32 @@ export function dayLabel(iso: string): string {
   return names[w];
 }
 
+const TIME_ONLY = new Intl.DateTimeFormat("it-IT", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: ROME,
+});
+const DAY_AND_TIME = new Intl.DateTimeFormat("it-IT", {
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: ROME,
+});
+
+/** "alle 19:30" for today, "il 03/12, 19:30" for older snapshots. */
+export function formatUpdatedAt(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: ROME,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+  return day === todayISO() ? `alle ${TIME_ONLY.format(date)}` : `il ${DAY_AND_TIME.format(date)}`;
+}
+
 export function formatDuration(min?: number): string {
   if (!min) return "";
   const h = Math.floor(min / 60);

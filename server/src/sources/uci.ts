@@ -79,6 +79,8 @@ function buildShowtimes(cinema: Cinema, date: string, movie: UciMovie): Showtime
         for (const perf of variant.performances ?? []) {
           const time = perf.actual_start_at || perf.starts_at?.slice(11, 16) || "";
           const perfHalls = detectHalls(halls.join(" "), (perf.screen_type ?? []).join(" "));
+          // cart_link = /movies/{slug}/acquista/{LocalId}/{EventId}/{PerformanceId}
+          const cart = perf.cart_link?.match(/\/acquista\/(\d+)\/(\d+)\/(\d+)/);
           out.push({
             id: `uci-${perf.id}`,
             cinemaId: cinema.id,
@@ -99,6 +101,14 @@ function buildShowtimes(cinema: Cinema, date: string, movie: UciMovie): Showtime
             subtitled: Boolean(variant.subtitles),
             originalVersion: Boolean(variant.language?.name) && !/^(ita|italiano)$/i.test(language),
             bookingUrl: perf.cart_link ? SITE + perf.cart_link : undefined,
+            source: cart
+              ? {
+                  localId: cart[1],
+                  eventId: Number(cart[2]),
+                  performanceId: Number(cart[3]),
+                  screenId: perf.room_id,
+                }
+              : undefined,
           });
         }
       }

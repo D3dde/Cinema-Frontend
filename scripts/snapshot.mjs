@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { aggregate } from "../server/dist/service.js";
 import { enrichFilms } from "../server/dist/letterboxd.js";
+import { enrichAvailability } from "../server/dist/availability.js";
 import { addDays, todayInRome } from "../server/dist/dates.js";
 
 /**
@@ -22,6 +23,10 @@ const from = todayInRome();
 const to = addDays(from, days);
 
 const { showtimes, failures } = await aggregate(from, to);
+const availability = await enrichAvailability(showtimes, { webtic: true, budgetMs: 120_000 });
+console.log(
+  `[snapshot] availability: ${availability.withAvailability}/${availability.total} showtimes (Webtic)`,
+);
 
 const uniqueFilms = new Map();
 for (const st of showtimes) {

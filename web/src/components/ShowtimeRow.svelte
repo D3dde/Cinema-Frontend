@@ -4,6 +4,7 @@
   import { endTime, languageLabel } from "$lib/format";
   import CinemaBadge from "./CinemaBadge.svelte";
   import HallBadge from "./HallBadge.svelte";
+  import SeatAvailabilityBadge from "./SeatAvailabilityBadge.svelte";
   import Badge from "./ui/Badge.svelte";
   import LinkButton from "./ui/LinkButton.svelte";
   import { Ticket } from "@lucide/svelte";
@@ -40,6 +41,9 @@
       {#each showtime.halls as hall (hall)}
         <HallBadge {hall} />
       {/each}
+      {#if showtime.availability}
+        <SeatAvailabilityBadge availability={showtime.availability} />
+      {/if}
       {#if isNext}
         <Badge class="bg-black/5 text-black/60 ring-black/10 dark:bg-white/10 dark:text-white/60 dark:ring-white/15">Prossimo</Badge>
       {/if}

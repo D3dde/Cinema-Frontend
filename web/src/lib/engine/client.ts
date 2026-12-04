@@ -1,5 +1,6 @@
 import { CINEMAS } from "@engine/cinemas";
 import { aggregate, summarizeFilms, type Aggregated } from "@engine/service";
+import { enrichAvailability } from "@engine/availability";
 import { resolveRange, todayInRome, nowMinutesInRome } from "@engine/dates";
 import { installProxyTransport } from "./transport";
 import { notifyEngineUpdate } from "./updates";
@@ -110,6 +111,27 @@ async function fromSnapshot(
 async function loadFilmInfo(): Promise<Record<string, LetterboxdInfo>> {
   const snapshot = await loadSnapshot();
   return snapshot?.films ?? {};
+}
+
+/**
+ * Webtic availability is pre-computed in the snapshot (the POST endpoint cannot
+ * go through the GET-only CORS proxies). Live schedule refreshes replace those
+ * showtimes, so copy the figures back by showtime id.
+ */
+function applySnapshotAvailability(showtimes: Showtime[], snapshot: Snapshot | null): Showtime[] {
+  if (!snapshot) return showtimes;
+  const byId = new Map(
+    snapshot.showtimes
+      .filter((st) => st.availability)
+      .map((st) => [st.id, st.availability!] as const),
+  );
+  for (const st of showtimes) {
+    if (!st.availability) {
+      const availability = byId.get(st.id);
+      if (availability) st.availability = availability;
+    }
+  }
+  return showtimes;
 }
 
 /** How long the background live refresh may take before we give up on it. */
@@ -260,6 +282,10 @@ export async function queryFilmShowtimes(
   let list = showtimes.filter((st) => st.filmKey === key);
   if (list.length === 0) list = showtimes.filter((st) => st.filmKey.includes(key));
   list = applyFilters(list, filters);
+  list = applySnapshotAvailability(list, await loadSnapshot());
+  // UCI's occupancy proxy supports CORS, so its percentages can be refreshed
+  // on selection; Webtic figures come from the snapshot above.
+  await enrichAvailability(list, { uci: true, budgetMs: 10_000 });
 
   const films = summarizeFilms(list, await loadFilmInfo()) as FilmSummary[];
   return { from, to, film: films[0], showtimes: list, failures };

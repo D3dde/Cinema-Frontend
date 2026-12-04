@@ -405,7 +405,7 @@
     {/if}
 
     <p class="pb-6 pt-2 text-center text-[11px] text-black/35 dark:text-white/35">
-      {totalShowtimes} spettacoli indicizzati · dati non ufficiali dalle API pubbliche dei cinema
+      {totalShowtimes} spettacoli indicizzati · posti liberi indicativi · dati non ufficiali dalle API pubbliche dei cinema
     </p>
   </section>
 </main>

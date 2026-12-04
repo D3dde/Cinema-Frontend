@@ -12,6 +12,27 @@ export interface Cinema {
   screens?: string[];
 }
 
+
+/** Seat availability for a single performance. */
+export interface SeatAvailability {
+  total: number;
+  available: number;
+  /** 0–100, rounded. */
+  percentFree: number;
+  /** Webtic occupancy level (0–4), when the source provides it. */
+  level?: number;
+  /** When this figure was fetched (ISO timestamp). */
+  updatedAt: string;
+}
+
+/** Source-specific identifiers used to refresh seat availability. */
+export interface ShowtimeSource {
+  localId: string;
+  eventId?: number;
+  performanceId: number;
+  screenId?: number;
+}
+
 export interface Showtime {
   id: string;
   cinemaId: string;
@@ -34,6 +55,8 @@ export interface Showtime {
   subtitled: boolean;
   originalVersion: boolean;
   bookingUrl?: string;
+  source?: ShowtimeSource;
+  availability?: SeatAvailability;
 }
 
 export interface LetterboxdInfo {

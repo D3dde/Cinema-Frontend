@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { CINEMAS } from "./cinemas.js";
 import { aggregate, summarizeFilms } from "./service.js";
 import { cachedFilmsInfo } from "./letterboxd.js";
+import { enrichAvailability } from "./availability.js";
 import { nowMinutesInRome, resolveRange, todayInRome } from "./dates.js";
 import type { Showtime } from "./types.js";
 
@@ -128,6 +129,7 @@ app.get("/api/film/:filmKey/showtimes", async (req, res) => {
       list = showtimes.filter((st) => st.filmKey.includes(filmKey));
     }
     list = applyFilters(list, buildFilterQuery(req.query));
+    await enrichAvailability(list, { webtic: true, uci: true, budgetMs: 10_000 });
 
     const films = summarizeFilms(list, await cachedFilmsInfo());
     res.json({ from, to, film: films[0], showtimes: list, failures });

@@ -153,6 +153,12 @@ export async function fetchWebticProgramming(
           subtitled,
           originalVersion,
           bookingUrl: bookingUrl(cinema, event, perf.PerformanceId, title),
+          source: {
+            localId: cinema.sourceId,
+            eventId: event.EventId,
+            performanceId: perf.PerformanceId,
+            screenId: perf.ScreenId,
+          },
         });
       }
     }
