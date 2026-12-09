@@ -126,9 +126,12 @@ export async function fetchWebticProgramming(
     const baseHalls = detectHalls(propsText, title, originalTitle);
 
     for (const day of event.Days ?? []) {
-      const date = day.Day.slice(0, 10);
-      if (date < from || date > to) continue;
       for (const perf of day.Performances ?? []) {
+        // `Day` is the cinema programme day; `StartTime` is the real datetime
+        // (a 00:01 show listed under the 15th actually starts on the 16th).
+        const startsAt = perf.StartTime || `${day.Day.slice(0, 10)}T${perf.Time}:00`;
+        const date = startsAt.slice(0, 10);
+        if (date < from || date > to) continue;
         const room = perf.ScreenName || perf.Screen;
         const halls = detectHalls(baseHalls.join(" "), room);
         out.push({
@@ -145,7 +148,7 @@ export async function fetchWebticProgramming(
           poster,
           date,
           time: perf.Time,
-          startsAt: perf.StartTime || `${date}T${perf.Time}:00`,
+          startsAt,
           room,
           halls,
           version,

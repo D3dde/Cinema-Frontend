@@ -1,7 +1,14 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { app } from "./lib/state.svelte";
-  import { fetchCinemas, fetchFilms, fetchFilmShowtimes, onEngineUpdate } from "./lib/api";
+  import {
+    fetchCinemas,
+    fetchFilms,
+    fetchFilmShowtimes,
+    fetchAvailability,
+    onEngineUpdate,
+  } from "./lib/api";
+  import type { Showtime } from "./lib/types";
   import { buildIcs, letterboxdSearchUrl } from "./lib/format";
   import { cn, download } from "./lib/utils";
   import FilterBar from "./components/FilterBar.svelte";
@@ -131,16 +138,20 @@
   }
 
   let showToken = 0;
+  /** Bumped whenever a load starts, so stale availability refreshes are ignored. */
+  let availabilityToken = 0;
   /** Film key the currently displayed showtimes belong to. */
   let showtimesKey = $state("");
   async function loadShowtimes() {
     if (!app.selectedFilmKey) {
+      availabilityToken += 1;
       app.showtimes = [];
       app.selectedFilm = undefined;
       showtimesKey = "";
       return;
     }
     const token = ++showToken;
+    const availabilityTokenForLoad = ++availabilityToken;
     // Keep existing showtimes visible during a background live refresh; only
     // show the spinner when switching to a film we have no showtimes for yet.
     if (showtimesKey !== app.selectedFilmKey) app.loadingShowtimes = true;
@@ -151,11 +162,23 @@
       app.selectedFilm =
         res.film ?? app.films.find((f) => f.filmKey === app.selectedFilmKey);
       showtimesKey = app.selectedFilmKey;
+      // Show the schedule immediately; seat percentages pop in when ready.
+      void refreshAvailability(app.showtimes, availabilityTokenForLoad);
     } catch (err) {
       if (token !== showToken) return;
       app.error = err instanceof Error ? err.message : String(err);
     } finally {
       if (token === showToken) app.loadingShowtimes = false;
+    }
+  }
+
+  async function refreshAvailability(list: Showtime[], token: number) {
+    try {
+      const updated = await fetchAvailability(list);
+      if (token !== availabilityToken || updated === list) return;
+      app.showtimes = updated;
+    } catch {
+      /* availability is best effort */
     }
   }
 

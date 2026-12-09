@@ -18,6 +18,9 @@ Live: https://d3dde.github.io/Cinema-Frontend/
   (`93% liberi`, `2% liberi`, `Esaurito`) with the exact free/total seat count
   and the time of the reading. UCI is refreshed live when a film is opened;
   Webtic cinemas use the latest snapshot.
+- Late-night screenings are grouped under their **real calendar date**, not the
+  cinema’s programme day: a 00:07 show listed with the 15th by the cinema appears
+  under the 16th.
 - Filters by period, cinema, premium halls and film formats (IMAX, ISENSE, XL,
   ENERGIA, 70 mm, …), 2D/3D, original language, subtitled and time.
 - Direct booking links for each individual showtime.

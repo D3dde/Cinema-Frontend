@@ -57,7 +57,7 @@ export function dayLabel(iso: string): string {
   if (iso === today) return "Oggi";
   if (iso === addDaysISO(today, 1)) return "Domani";
   const w = atNoon(iso).getUTCDay();
-  const names = ["Domenica", "Lunedi", "Martedi", "Mercoledi", "Giovedi", "Venerdi", "Sabato"];
+  const names = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
   return names[w];
 }
 

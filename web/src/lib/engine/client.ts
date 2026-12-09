@@ -283,10 +283,18 @@ export async function queryFilmShowtimes(
   if (list.length === 0) list = showtimes.filter((st) => st.filmKey.includes(key));
   list = applyFilters(list, filters);
   list = applySnapshotAvailability(list, await loadSnapshot());
-  // UCI's occupancy proxy supports CORS, so its percentages can be refreshed
-  // on selection; Webtic figures come from the snapshot above.
-  await enrichAvailability(list, { uci: true, budgetMs: 10_000 });
 
   const films = summarizeFilms(list, await loadFilmInfo()) as FilmSummary[];
   return { from, to, film: films[0], showtimes: list, failures };
+}
+
+/**
+ * Refresh UCI seat availability for an already-rendered film. UCI's occupancy
+ * proxy supports CORS; Webtic figures come from the snapshot instead. Kept
+ * separate from `queryFilmShowtimes` so a large film does not delay the list.
+ */
+export async function refreshAvailability(showtimes: Showtime[]): Promise<Showtime[]> {
+  if (!showtimes.some((st) => st.chain === "uci")) return showtimes;
+  await enrichAvailability(showtimes, { uci: true, budgetMs: 10_000 });
+  return [...showtimes];
 }

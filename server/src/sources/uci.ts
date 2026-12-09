@@ -81,6 +81,12 @@ function buildShowtimes(cinema: Cinema, date: string, movie: UciMovie): Showtime
           const perfHalls = detectHalls(halls.join(" "), (perf.screen_type ?? []).join(" "));
           // cart_link = /movies/{slug}/acquista/{LocalId}/{EventId}/{PerformanceId}
           const cart = perf.cart_link?.match(/\/acquista\/(\d+)\/(\d+)\/(\d+)/);
+          // `day` is the cinema programme day: a 00:07 show listed under the
+          // 15th actually starts on the 16th. `starts_at` is the real datetime.
+          const startsAt = perf.starts_at
+            ? perf.starts_at.replace(" ", "T")
+            : `${perf.day || date}T${time}:00`;
+          const actualDate = startsAt.slice(0, 10);
           out.push({
             id: `uci-${perf.id}`,
             cinemaId: cinema.id,
@@ -91,9 +97,9 @@ function buildShowtimes(cinema: Cinema, date: string, movie: UciMovie): Showtime
             title,
             duration,
             poster,
-            date: perf.day || date,
+            date: actualDate,
             time,
-            startsAt: `${perf.day || date}T${time}:00`,
+            startsAt,
             room: perf.room,
             halls: perfHalls,
             version,

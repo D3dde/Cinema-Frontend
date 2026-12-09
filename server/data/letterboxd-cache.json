@@ -446,6 +446,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-03T22:08:35.031Z"
     },
+    "spider man brand": {
+      "url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "rating": 4.02,
+      "reviewCount": 2113971,
+      "matchedTitle": "Spider-Man: Brand New Day",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-09T11:48:51.477Z"
+    },
     "street fighter": {
       "url": "https://letterboxd.com/film/street-fighter/",
       "slug": "street-fighter",

@@ -1,4 +1,4 @@
-import type { Cinema, FilmShowtimesResponse, FilmsResponse } from "./types";
+import type { Cinema, FilmShowtimesResponse, FilmsResponse, Showtime } from "./types";
 import { onEngineUpdate } from "./engine/updates";
 
 export { onEngineUpdate };
@@ -90,4 +90,16 @@ export async function fetchFilmShowtimes(
       timeTo: filters.timeTo,
     })}`,
   );
+}
+
+/**
+ * Static build: refresh UCI availability after the showtimes are on screen.
+ * The local Express API already enriches the response server-side.
+ */
+export async function fetchAvailability(showtimes: Showtime[]): Promise<Showtime[]> {
+  if (STATIC) {
+    const { refreshAvailability } = await import("./engine/client");
+    return refreshAvailability(showtimes);
+  }
+  return showtimes;
 }
