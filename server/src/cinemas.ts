@@ -4,7 +4,7 @@ export const CINEMAS: Cinema[] = [
   {
     id: "uci-orio",
     name: "UCI Cinemas Orio",
-    shortName: "UCI Orio",
+    shortName: "Orio",
     chain: "uci",
     city: "Orio al Serio",
     address: "Via Portico 71, 24050 Orio al Serio (BG)",

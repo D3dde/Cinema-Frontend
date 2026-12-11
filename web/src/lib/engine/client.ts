@@ -1,6 +1,5 @@
 import { CINEMAS } from "@engine/cinemas";
 import { aggregate, summarizeFilms, type Aggregated } from "@engine/service";
-import { enrichAvailability } from "@engine/availability";
 import { resolveRange, todayInRome, nowMinutesInRome } from "@engine/dates";
 import { installProxyTransport } from "./transport";
 import { notifyEngineUpdate } from "./updates";
@@ -286,15 +285,4 @@ export async function queryFilmShowtimes(
 
   const films = summarizeFilms(list, await loadFilmInfo()) as FilmSummary[];
   return { from, to, film: films[0], showtimes: list, failures };
-}
-
-/**
- * Refresh UCI seat availability for an already-rendered film. UCI's occupancy
- * proxy supports CORS; Webtic figures come from the snapshot instead. Kept
- * separate from `queryFilmShowtimes` so a large film does not delay the list.
- */
-export async function refreshAvailability(showtimes: Showtime[]): Promise<Showtime[]> {
-  if (!showtimes.some((st) => st.chain === "uci")) return showtimes;
-  await enrichAvailability(showtimes, { uci: true, budgetMs: 10_000 });
-  return [...showtimes];
 }

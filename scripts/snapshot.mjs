@@ -25,7 +25,7 @@ const to = addDays(from, days);
 const { showtimes, failures } = await aggregate(from, to);
 const availability = await enrichAvailability(showtimes, { webtic: true, budgetMs: 120_000 });
 console.log(
-  `[snapshot] availability: ${availability.withAvailability}/${availability.total} showtimes (Webtic)`,
+  `[snapshot] availability: ${availability.withAvailability}/${availability.total} showtimes (Webtic-backed)`,
 );
 
 const uniqueFilms = new Map();

@@ -122,6 +122,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-10-17T13:41:50.374Z"
     },
+    "exit 8": {
+      "url": "https://letterboxd.com/film/exit-8/",
+      "slug": "exit-8",
+      "rating": 3.16,
+      "reviewCount": 152683,
+      "matchedTitle": "Exit 8",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-11T13:22:46.510Z"
+    },
     "fast furious": {
       "url": "https://letterboxd.com/film/the-fast-and-the-furious/",
       "slug": "the-fast-and-the-furious",
@@ -208,6 +217,15 @@
       "matchedYear": 1995,
       "fetchedAt": "2026-12-03T22:08:30.500Z"
     },
+    "il corsetto": {
+      "url": "https://letterboxd.com/film/iron-boy/",
+      "slug": "iron-boy",
+      "rating": 4.17,
+      "reviewCount": 14341,
+      "matchedTitle": "Iron Boy",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-11T13:22:44.694Z"
+    },
     "il gatto col cappello": {
       "url": "https://letterboxd.com/film/the-cat-in-the-hat-2026/",
       "slug": "the-cat-in-the-hat-2026",
@@ -216,6 +234,15 @@
       "matchedTitle": "The Cat in the Hat",
       "matchedYear": 2026,
       "fetchedAt": "2026-12-03T22:08:36.925Z"
+    },
+    "il re dei re": {
+      "url": "https://letterboxd.com/film/the-king-of-kings-2025/",
+      "slug": "the-king-of-kings-2025",
+      "rating": 3.24,
+      "reviewCount": 4930,
+      "matchedTitle": "The King of Kings",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-11T13:22:45.948Z"
     },
     "insidious fuori dallaltrove": {
       "url": "https://letterboxd.com/film/insidious-out-of-the-further/",
@@ -229,11 +256,11 @@
     "it ends": {
       "url": "https://letterboxd.com/film/it-ends/",
       "slug": "it-ends",
-      "rating": 3.29,
-      "reviewCount": 41688,
+      "rating": 3.28,
+      "reviewCount": 47459,
       "matchedTitle": "It Ends",
       "matchedYear": 2025,
-      "fetchedAt": "2026-10-17T13:41:43.892Z"
+      "fetchedAt": "2026-12-11T13:22:47.240Z"
     },
     "je so pazzo": {
       "url": "https://letterboxd.com/film/je-so-pazzo/",
@@ -342,6 +369,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-03T22:20:02.578Z"
     },
+    "novembre 1963 lassassinio di j f": {
+      "url": "https://letterboxd.com/film/november-1963/",
+      "slug": "november-1963",
+      "rating": 2.73,
+      "reviewCount": 737,
+      "matchedTitle": "November 1963",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-11T13:22:46.232Z"
+    },
     "odissea": {
       "url": "https://letterboxd.com/film/the-odyssey-2026/",
       "slug": "the-odyssey-2026",
@@ -403,6 +439,22 @@
       "matchedYear": 1976,
       "fetchedAt": "2026-12-03T22:08:37.754Z"
     },
+    "rocky sono io": {
+      "url": "https://letterboxd.com/film/i-play-rocky/",
+      "slug": "i-play-rocky",
+      "rating": 3.84,
+      "reviewCount": 66839,
+      "matchedTitle": "I Play Rocky",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-11T13:22:48.740Z"
+    },
+    "salute": {
+      "url": "https://letterboxd.com/film/salute/",
+      "slug": "salute",
+      "matchedTitle": "Salute",
+      "matchedYear": 1925,
+      "fetchedAt": "2026-12-11T13:22:48.312Z"
+    },
     "scrooge e gli spiriti del natale": {
       "url": "https://letterboxd.com/film/ebenezer-2026/",
       "slug": "ebenezer-2026",
@@ -454,6 +506,15 @@
       "matchedTitle": "Spider-Man: Brand New Day",
       "matchedYear": 2026,
       "fetchedAt": "2026-12-09T11:48:51.477Z"
+    },
+    "spider man brand day": {
+      "url": "https://letterboxd.com/film/spider-man-brand-new-day/",
+      "slug": "spider-man-brand-new-day",
+      "rating": 4.01,
+      "reviewCount": 2121088,
+      "matchedTitle": "Spider-Man: Brand New Day",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-11T13:22:44.649Z"
     },
     "street fighter": {
       "url": "https://letterboxd.com/film/street-fighter/",

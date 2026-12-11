@@ -4,31 +4,24 @@ import type { SeatAvailability, Showtime } from "./types.js";
 /**
  * Best-effort seat availability for each performance.
  *
- * Webtic (Arcadia/Notorious) exposes aggregate seat counts through
- * `getEventOccupancy` (POST). UCI's public Webtic proxy exposes the taken seats
- * (`Occupancy`) and the hall layout (`Screen`), from which we compute the free
- * percentage. Both endpoints are unofficial and may change or disappear: every
- * failure simply leaves a showtime without an availability figure.
+ * All four cinemas are backed by Webtic, including UCI Orio (LocalId 5363).
+ * `getEventOccupancy` returns total/free seats for every performance of an
+ * event in one POST, so the same code path works everywhere. The endpoint is
+ * unofficial and may change or disappear: every failure simply leaves a
+ * showtime without an availability figure.
  */
 
 const WEBTIC_API = "https://secure.webtic.it/api/wtjsonservices.ashx";
-const UCI_API =
-  "https://uci-website-webtic-proxy-production-1042268733238.europe-west8.run.app/Api2";
 
 /** Occupancy changes often: keep it short so a re-selection refreshes it. */
 const OCCUPANCY_TTL_MS = 2 * 60 * 1000;
-
-/** Hall layouts are stable and heavier (UCI returns every seat). */
-const SCREEN_TTL_MS = 24 * 60 * 60 * 1000;
 
 const REQUEST_TIMEOUT_MS = 6000;
 const CONCURRENCY = 6;
 
 export interface AvailabilityOptions {
-  /** Webtic cinemas (Arcadia Melzo/Stezzano, Notorious Curno). */
+  /** Webtic-backed cinemas: Arcadia Melzo/Stezzano, Notorious Curno, UCI Orio. */
   webtic?: boolean;
-  /** UCI Orio, through its public Webtic proxy. */
-  uci?: boolean;
   /** Overall time budget; incomplete performances are left without a figure. */
   budgetMs?: number;
 }
@@ -81,8 +74,6 @@ async function mapLimit<T>(items: T[], limit: number, fn: (item: T) => Promise<v
   await Promise.all(workers);
 }
 
-/* ------------------------------- Webtic ------------------------------- */
-
 interface WebticOccupancyEntry {
   TotalPlaces?: number;
   AvailablePlaces?: number;
@@ -94,7 +85,7 @@ interface WebticOccupancyResponse {
   DS?: { EventOccupancy?: Record<string, WebticOccupancyEntry> };
 }
 
-function fetchWebticOccupancy(localId: string, eventId: number) {
+function fetchEventOccupancy(localId: string, eventId: number) {
   return cached(`availability:webtic:${localId}:${eventId}`, OCCUPANCY_TTL_MS, async () => {
     const res = await postJson<WebticOccupancyResponse>(
       `${WEBTIC_API}?wtid=getEventOccupancy`,
@@ -107,14 +98,11 @@ function fetchWebticOccupancy(localId: string, eventId: number) {
   });
 }
 
-async function enrichWebtic(showtimes: Showtime[], deadline: number): Promise<void> {
-  const groups = new Map<
-    string,
-    { localId: string; eventId: number; items: Showtime[] }
-  >();
+async function enrichViaWebtic(showtimes: Showtime[], deadline: number): Promise<void> {
+  const groups = new Map<string, { localId: string; eventId: number; items: Showtime[] }>();
 
   for (const st of showtimes) {
-    if (st.chain !== "webtic" || st.availability) continue;
+    if (st.availability) continue;
     const { localId, eventId } = st.source ?? {};
     if (!localId || !eventId) continue;
     const key = `${localId}:${eventId}`;
@@ -126,7 +114,7 @@ async function enrichWebtic(showtimes: Showtime[], deadline: number): Promise<vo
   await mapLimit([...groups.values()], CONCURRENCY, async (group) => {
     if (Date.now() > deadline) return;
     try {
-      const occupancy = await fetchWebticOccupancy(group.localId, group.eventId);
+      const occupancy = await fetchEventOccupancy(group.localId, group.eventId);
       const updatedAt = new Date().toISOString();
       for (const st of group.items) {
         const entry = occupancy[String(st.source?.performanceId)];
@@ -145,107 +133,6 @@ async function enrichWebtic(showtimes: Showtime[], deadline: number): Promise<vo
   });
 }
 
-/* -------------------------------- UCI -------------------------------- */
-
-interface UciResponse<T> {
-  Data?: T;
-  Status?: { Success?: boolean; Message?: string };
-}
-
-interface UciScreenResponse {
-  Screen?: { Seats?: unknown[] };
-}
-
-interface UciOccupancyResponse {
-  Occupancy?: { Seats?: { SeatId?: string; SeatStatus?: string }[] };
-}
-
-function uciScreenTotal(localId: string, screenId: number) {
-  return cached(`availability:uci:screen:${localId}:${screenId}`, SCREEN_TTL_MS, async () => {
-    const res = await postJson<UciResponse<UciScreenResponse>>(`${UCI_API}/Screen`, {
-      LocalId: Number(localId),
-      ScreenId: screenId,
-    });
-    if (!res.Status?.Success) {
-      throw new Error(res.Status?.Message || "UCI screen failed");
-    }
-    const seats = res.Data?.Screen?.Seats;
-    if (!Array.isArray(seats) || seats.length === 0) throw new Error("empty UCI seat map");
-    return seats.length;
-  });
-}
-
-function uciTakenSeats(localId: string, performanceId: number) {
-  return cached(`availability:uci:occupancy:${localId}:${performanceId}`, OCCUPANCY_TTL_MS, async () => {
-    const res = await postJson<UciResponse<UciOccupancyResponse>>(`${UCI_API}/Occupancy`, {
-      LocalId: Number(localId),
-      PerformanceId: performanceId,
-    });
-    if (!res.Status?.Success) {
-      throw new Error(res.Status?.Message || "UCI occupancy failed");
-    }
-    const ids = new Set<string>();
-    for (const seat of res.Data?.Occupancy?.Seats ?? []) {
-      if (seat.SeatId) ids.add(seat.SeatId);
-    }
-    return ids.size;
-  });
-}
-
-async function enrichUci(showtimes: Showtime[], deadline: number): Promise<void> {
-  const groups = new Map<
-    string,
-    { localId: string; performanceId: number; screenId?: number; items: Showtime[] }
-  >();
-
-  for (const st of showtimes) {
-    if (st.chain !== "uci" || st.availability) continue;
-    const src = st.source;
-    if (!src?.localId || !src.performanceId) continue;
-    const key = `${src.localId}:${src.performanceId}`;
-    const group =
-      groups.get(key) ??
-      { localId: src.localId, performanceId: src.performanceId, screenId: src.screenId, items: [] };
-    group.items.push(st);
-    groups.set(key, group);
-  }
-
-  const list = [...groups.values()];
-  const uniqueScreens = new Map<string, { localId: string; screenId: number }>();
-  for (const group of list) {
-    if (group.screenId === undefined) continue;
-    uniqueScreens.set(`${group.localId}:${group.screenId}`, {
-      localId: group.localId,
-      screenId: group.screenId,
-    });
-  }
-
-  const screens = new Map<string, number>();
-  await mapLimit([...uniqueScreens.entries()], 4, async ([key, screen]) => {
-    if (Date.now() > deadline) return;
-    try {
-      screens.set(key, await uciScreenTotal(screen.localId, screen.screenId));
-    } catch {
-      /* skip shows whose hall size cannot be read */
-    }
-  });
-
-  await mapLimit(list, CONCURRENCY, async (group) => {
-    if (Date.now() > deadline) return;
-    const screenKey = group.screenId !== undefined ? `${group.localId}:${group.screenId}` : "";
-    const total = screens.get(screenKey);
-    if (!total) return;
-    try {
-      const taken = await uciTakenSeats(group.localId, group.performanceId);
-      const value = toAvailability(total, total - taken, new Date().toISOString());
-      if (!value) return;
-      for (const st of group.items) st.availability = value;
-    } catch {
-      /* best effort */
-    }
-  });
-}
-
 /* ----------------------------- public API ----------------------------- */
 
 export async function enrichAvailability(
@@ -256,8 +143,7 @@ export async function enrichAvailability(
   const deadline = Date.now() + budgetMs;
 
   const work = (async () => {
-    if (options.webtic) await enrichWebtic(showtimes, deadline);
-    if (options.uci) await enrichUci(showtimes, deadline);
+    if (options.webtic) await enrichViaWebtic(showtimes, deadline);
   })().catch(() => {
     /* best effort: never make the caller fail because of availability */
   });
