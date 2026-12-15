@@ -448,13 +448,6 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-11T13:22:48.740Z"
     },
-    "salute": {
-      "url": "https://letterboxd.com/film/salute/",
-      "slug": "salute",
-      "matchedTitle": "Salute",
-      "matchedYear": 1925,
-      "fetchedAt": "2026-12-11T13:22:48.312Z"
-    },
     "scrooge e gli spiriti del natale": {
       "url": "https://letterboxd.com/film/ebenezer-2026/",
       "slug": "ebenezer-2026",
