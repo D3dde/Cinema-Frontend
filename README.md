@@ -15,9 +15,9 @@ Live: https://d3dde.github.io/Cinema-Frontend/
   tagged with a dedicated badge, in the film list and in each showtime, and can
   be isolated with the “70 mm” filter. 35 mm screenings are tagged too.
 - **Free-seat percentage for every showtime**: a colour-coded indicator
-  (`93% liberi`, `2% liberi`, `Esaurito`) with the exact free/total seat count
-  and the time of the reading. All four cinemas are enriched through Webtic at
-  snapshot time.
+  (`93% liberi`, `2% liberi`, `Esaurito`) shown next to the booking button, with
+  the exact free/total seat count and the time of the reading. All four cinemas
+  are enriched through Webtic at snapshot time.
 - Late-night screenings are grouped under their **real calendar date**, not the
   cinema’s programme day: a 00:07 show listed with the 15th by the cinema appears
   under the 16th.

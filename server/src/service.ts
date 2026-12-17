@@ -33,22 +33,12 @@ export interface Aggregated {
 }
 
 /**
- * Fetch + normalize + cluster showtimes for all (or selected) cinemas.
+ * Cluster normalized internal keys into canonical film keys.
+ * Exported so the static engine can re-cluster the union of live and snapshot
+ * showtimes after a partial live refresh: clustering each subset separately can
+ * pick different canonical keys for the same film and duplicate it in the UI.
  */
-export async function aggregate(
-  from: string,
-  to: string,
-  cinemaIds?: string[],
-): Promise<Aggregated> {
-  const cinemas = cinemaIds?.length
-    ? CINEMAS.filter((c) => cinemaIds.includes(c.id))
-    : CINEMAS;
-
-  const results = await Promise.all(cinemas.map((c) => fetchCinema(c, from, to)));
-  const showtimes = results.flatMap((r) => r.showtimes);
-  const failures = results.flatMap((r) => r.failures);
-
-  // Cluster normalized internal keys into canonical film keys.
+export function clusterShowtimes(showtimes: Showtime[]): void {
   // Process in sorted order so the mapping is deterministic for a given set.
   // Webtic also supplies an original title: treating it as a variant of the
   // same film fixes truncated titles and joins Italian/English labels.
@@ -72,6 +62,25 @@ export async function aggregate(
   for (const st of showtimes) {
     st.filmKey = clusterer.keyFor(st.filmKey) ?? st.filmKey;
   }
+}
+
+/**
+ * Fetch + normalize + cluster showtimes for all (or selected) cinemas.
+ */
+export async function aggregate(
+  from: string,
+  to: string,
+  cinemaIds?: string[],
+): Promise<Aggregated> {
+  const cinemas = cinemaIds?.length
+    ? CINEMAS.filter((c) => cinemaIds.includes(c.id))
+    : CINEMAS;
+
+  const results = await Promise.all(cinemas.map((c) => fetchCinema(c, from, to)));
+  const showtimes = results.flatMap((r) => r.showtimes);
+  const failures = results.flatMap((r) => r.failures);
+
+  clusterShowtimes(showtimes);
 
   showtimes.sort((a, b) =>
     a.startsAt < b.startsAt ? -1 : a.startsAt > b.startsAt ? 1 : a.cinemaId.localeCompare(b.cinemaId),

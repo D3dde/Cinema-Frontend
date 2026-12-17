@@ -10,6 +10,13 @@
       "matchedYear": 1968,
       "fetchedAt": "2026-10-17T13:41:49.422Z"
     },
+    "angry birds 3 terremoto in famiglia": {
+      "url": "https://letterboxd.com/film/the-angry-birds-movie-3/",
+      "slug": "the-angry-birds-movie-3",
+      "matchedTitle": "The Angry Birds Movie 3",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-17T23:37:11.040Z"
+    },
     "avengers doomsday": {
       "url": "https://letterboxd.com/film/avengers-doomsday/",
       "slug": "avengers-doomsday",
@@ -199,6 +206,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-03T22:08:33.114Z"
     },
+    "hunger games lalba sulla mietitura": {
+      "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "rating": 3.89,
+      "reviewCount": 1098299,
+      "matchedTitle": "The Hunger Games: Sunrise on the Reaping",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-17T23:37:09.384Z"
+    },
     "i swear": {
       "url": "https://letterboxd.com/film/i-swear/",
       "slug": "i-swear",
@@ -207,6 +223,15 @@
       "matchedTitle": "I Swear",
       "matchedYear": 2025,
       "fetchedAt": "2026-12-03T22:08:38.190Z"
+    },
+    "i swear e piu forte di me": {
+      "url": "https://letterboxd.com/film/i-swear/",
+      "slug": "i-swear",
+      "rating": 4.26,
+      "reviewCount": 120377,
+      "matchedTitle": "I Swear",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-17T23:37:10.441Z"
     },
     "ice cream man": {
       "url": "https://letterboxd.com/film/ice-cream-man/",
@@ -561,6 +586,15 @@
       "matchedYear": 1996,
       "fetchedAt": "2026-10-17T13:41:14.366Z"
     },
+    "un talento per il crimine": {
+      "url": "https://letterboxd.com/film/a-talent-for-murder-2026/",
+      "slug": "a-talent-for-murder-2026",
+      "rating": 3.12,
+      "reviewCount": 7087,
+      "matchedTitle": "A Talent for Murder",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-17T23:37:09.462Z"
+    },
     "un tranquillo funerale di famiglia": {
       "url": "https://letterboxd.com/film/un-tranquillo-funerale-di-famiglia/",
       "slug": "un-tranquillo-funerale-di-famiglia",
@@ -586,7 +620,8 @@
       "url": "https://letterboxd.com/film/vietato-ai-minorati/",
       "slug": "vietato-ai-minorati",
       "matchedTitle": "Vietato ai minorati",
-      "fetchedAt": "2026-12-16T11:45:24.324Z"
+      "matchedYear": 2027,
+      "fetchedAt": "2026-12-17T23:37:11.401Z"
     },
     "werwulf": {
       "url": "https://letterboxd.com/film/werwulf/",

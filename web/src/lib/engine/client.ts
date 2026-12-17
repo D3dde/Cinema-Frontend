@@ -1,5 +1,5 @@
 import { CINEMAS } from "@engine/cinemas";
-import { aggregate, summarizeFilms, type Aggregated } from "@engine/service";
+import { aggregate, clusterShowtimes, summarizeFilms, type Aggregated } from "@engine/service";
 import { resolveRange, todayInRome, nowMinutesInRome } from "@engine/dates";
 import { installProxyTransport } from "./transport";
 import { notifyEngineUpdate } from "./updates";
@@ -154,6 +154,10 @@ function mergeWithSnapshot(live: Aggregated, snapshot: Aggregated | null): Aggre
   const showtimes = [...live.showtimes, ...fallback].sort((a, b) =>
     a.startsAt < b.startsAt ? -1 : a.startsAt > b.startsAt ? 1 : a.cinemaId.localeCompare(b.cinemaId),
   );
+  // Live and snapshot were clustered separately, so their canonical keys can
+  // differ for the same film (e.g. "dune parte tre" vs "dune part three").
+  // Re-cluster the union to avoid duplicate film entries.
+  clusterShowtimes(showtimes);
   return {
     showtimes,
     failures: live.failures.filter((f) => !covered.has(f.cinemaId)),
