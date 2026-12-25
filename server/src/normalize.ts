@@ -312,7 +312,9 @@ export function detectHalls(...texts: (string | undefined)[]): string[] {
     .join(" ")
     .toUpperCase()
     // accept "70 MM" / "70mm" alike
-    .replace(/(\d{2})\s*MM\b/g, "$1MM");
+    .replace(/(\d{2})\s*MM\b/g, "$1MM")
+    // accept "InfinityVision", "INFINITY  VISION" and "INFINITY-VISION"
+    .replace(/INFINITY[\s-]*VISION/g, "INFINITY VISION");
   const found = new Set<string>();
   for (const hall of PREMIUM_HALLS) {
     if (joined.includes(hall)) found.add(hall);

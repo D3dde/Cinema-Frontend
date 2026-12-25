@@ -319,6 +319,15 @@
       "matchedYear": 1989,
       "fetchedAt": "2026-12-03T22:20:03.524Z"
     },
+    "king": {
+      "url": "https://letterboxd.com/film/king/",
+      "slug": "king",
+      "rating": 3.11,
+      "reviewCount": 15,
+      "matchedTitle": "King",
+      "matchedYear": 2002,
+      "fetchedAt": "2026-12-25T21:45:35.724Z"
+    },
     "la luce del mondo": {
       "url": "https://letterboxd.com/film/la-luce-del-mondo/",
       "slug": "la-luce-del-mondo",
@@ -547,10 +556,10 @@
       "url": "https://letterboxd.com/film/the-debut-2026/",
       "slug": "the-debut-2026",
       "rating": 4.09,
-      "reviewCount": 24147,
+      "reviewCount": 34169,
       "matchedTitle": "The Debut",
       "matchedYear": 2026,
-      "fetchedAt": "2026-12-19T19:07:27.793Z"
+      "fetchedAt": "2026-12-25T21:45:36.568Z"
     },
     "the echo chamber": {
       "url": "https://letterboxd.com/film/the-echo-chamber/",

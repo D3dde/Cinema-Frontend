@@ -22,7 +22,7 @@ Live: https://d3dde.github.io/Cinema-Frontend/
   cinema’s programme day: a 00:07 show listed with the 15th by the cinema appears
   under the 16th.
 - Filters by period, cinema, premium halls and film formats (IMAX, ISENSE, XL,
-  ENERGIA, 70 mm, …), 2D/3D, original language, subtitled and time.
+  ENERGIA, INFINITY VISION, 70 mm, …), 2D/3D, original language, subtitled and time.
 - Direct booking links for each individual showtime.
 - `.ics` export of the selected film.
 - Light/dark theme, Italian UI, responsive master-detail layout on mobile.

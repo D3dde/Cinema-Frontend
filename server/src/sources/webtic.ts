@@ -122,8 +122,11 @@ export async function fetchWebticProgramming(
     const originalVersion =
       props.some((p) => /o\.?v\.?/i.test(p)) || /\((o\.?v\.?|lingua originale)/i.test(rawTitle);
     const subtitled = props.some((p) => /sub-?it/i.test(p));
-    const version = event.Is3D || props.includes("3D") ? "3D" : "2D";
-    const baseHalls = detectHalls(propsText, title, originalTitle);
+    const version =
+      event.Is3D || props.includes("3D") || /\b3d\b/i.test(rawTitle) ? "3D" : "2D";
+    // Detect from the raw title too: `cleanTitle` removes prefixes/suffixes such
+    // as "Infinity Vision" for display, but they are real format tags.
+    const baseHalls = detectHalls(propsText, rawTitle, title, originalTitle);
 
     for (const day of event.Days ?? []) {
       for (const perf of day.Performances ?? []) {

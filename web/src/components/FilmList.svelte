@@ -104,7 +104,10 @@
                 <HallBadge {hall} />
               {/each}
               {#if film.halls.length > MAX_HALLS}
-                <Badge class="bg-black/5 text-black/50 ring-black/10 dark:bg-white/10 dark:text-white/50 dark:ring-white/15">
+                <Badge
+                  class="bg-black/5 text-black/50 ring-black/10 dark:bg-white/10 dark:text-white/50 dark:ring-white/15"
+                  title={film.halls.slice(MAX_HALLS).join(" · ")}
+                >
                   +{film.halls.length - MAX_HALLS}
                 </Badge>
               {/if}
