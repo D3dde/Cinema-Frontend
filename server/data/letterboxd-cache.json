@@ -17,6 +17,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-17T23:37:11.040Z"
     },
+    "asterix e il regno di nubia": {
+      "url": "https://letterboxd.com/film/asterix-the-kingdom-of-nubia/",
+      "slug": "asterix-the-kingdom-of-nubia",
+      "rating": 3.11,
+      "reviewCount": 4076,
+      "matchedTitle": "Asterix: The Kingdom of Nubia",
+      "matchedYear": 2026,
+      "fetchedAt": "2026-12-31T17:14:42.204Z"
+    },
     "avengers doomsday": {
       "url": "https://letterboxd.com/film/avengers-doomsday/",
       "slug": "avengers-doomsday",
@@ -430,6 +439,15 @@
       "matchedYear": 2026,
       "fetchedAt": "2026-12-03T22:19:51.207Z"
     },
+    "palestina 36": {
+      "url": "https://letterboxd.com/film/palestine-36/",
+      "slug": "palestine-36",
+      "rating": 3.93,
+      "reviewCount": 10464,
+      "matchedTitle": "Palestine 36",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-31T17:14:42.965Z"
+    },
     "primetime": {
       "url": "https://letterboxd.com/film/primetime/",
       "slug": "primetime",
@@ -560,6 +578,22 @@
       "matchedTitle": "Street Fighter",
       "matchedYear": 1994,
       "fetchedAt": "2026-10-17T13:41:04.153Z"
+    },
+    "the beekeeper 2": {
+      "url": "https://letterboxd.com/film/the-beekeeper-2/",
+      "slug": "the-beekeeper-2",
+      "matchedTitle": "The Beekeeper 2",
+      "matchedYear": 2027,
+      "fetchedAt": "2026-12-31T17:14:42.535Z"
+    },
+    "the cost of growth": {
+      "url": "https://letterboxd.com/film/the-cost-of-growth/",
+      "slug": "the-cost-of-growth",
+      "rating": 3.58,
+      "reviewCount": 91,
+      "matchedTitle": "The Cost of Growth",
+      "matchedYear": 2025,
+      "fetchedAt": "2026-12-31T17:14:43.045Z"
     },
     "the debut la grande occasione": {
       "url": "https://letterboxd.com/film/the-debut-2026/",
