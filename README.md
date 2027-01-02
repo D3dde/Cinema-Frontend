@@ -45,7 +45,7 @@ HTTP transport for a CORS proxy (`web/src/lib/engine/`).
 
 ### Data sources
 
-- **UCI Orio** — Cloud Run API (`myuci---uci-backend-production-*.a.run.app`).
+- **UCI Orio** — Cloud Run API (`uci-backend-production-*.a.run.app`).
   It supports CORS, so it is requested directly, with a proxy fallback.
 - **Arcadia Stezzano**, **Arcadia Melzo** and **Notorious Curno** — Webtic
   (`secure.webtic.it`). No CORS headers, so they always go through the proxy.

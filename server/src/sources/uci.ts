@@ -3,7 +3,9 @@ import { cached, TTL } from "../cache.js";
 import { detectHalls, normalizeTitle } from "../normalize.js";
 import type { Cinema, Showtime } from "../types.js";
 
-const API = "https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app/api";
+// On 31/12/2026 UCI removed the `myuci---` Cloud Run tag used by the old
+// site; the unbranded service host serves the same API.
+const API = "https://uci-backend-production-nfluwp7wga-oc.a.run.app/api";
 const SITE = "https://www.ucicinemas.it";
 
 interface UciPerformance {
